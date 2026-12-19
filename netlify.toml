@@ -1,0 +1,8 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/mql5-products"
+  to = "/.netlify/functions/mql5-products"
+  status = 200

@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PropX Research | Rule-Based MT5 Expert Advisors for XAUUSD &amp; Prop Firms</title>
+  <meta name="description" content="PropX Research rule-based MetaTrader 5 (MT5) Expert Advisors for XAUUSD &amp; Prop Firms. Featuring PropX Gold Swing Trend &amp; PropX Gold Swing Master EA on MQL5 Market." />
+  <style>
+    :root {
+      --bg: #090a0f;
+      --card: #12151f;
+      --card-2: #171b28;
+      --border: #232838;
+      --gold: #f5b942;
+      --gold-dark: #d99b26;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --green: #10b981;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(9, 10, 15, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px; }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--gold);
+      color: #090a0f;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-dark); }
+
+    /* Hero */
+    .hero { text-align: center; padding: 70px 0 54px; }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 185, 66, 0.12);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.18;
+      max-width: 820px;
+      margin: 0 auto 20px;
+    }
+    h1 span { color: var(--gold); }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+    .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #090a0f;
+      padding: 15px 28px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 10px 25px rgba(245, 185, 66, 0.22);
+      transition: transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 15px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: border-color 0.2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--gold); }
+    .ref-banner {
+      display: none;
+      margin-top: 18px;
+      color: var(--green);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Stats Grid */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin: 20px 0 66px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.9rem; font-weight: 800; color: var(--gold); }
+    .stat-label { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+
+    /* Sections */
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    h2 { text-align: center; font-size: 2rem; margin-bottom: 12px; }
+    .section-sub { text-align: center; color: var(--muted); max-width: 660px; margin: 0 auto 36px; }
+
+    /* MQL5 Catalog Section */
+    .sync-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 24px;
+      font-size: 0.88rem;
+    }
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #d1d5db;
+    }
+    .sync-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(245, 185, 66, 0.7);
+    }
+    .sync-dot.live {
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+    }
+    .seller-link {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .seller-link:hover { text-decoration: underline; }
+
+    .mql5-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .ea-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .ea-card:hover {
+      border-color: rgba(245, 185, 66, 0.55);
+      transform: translateY(-2px);
+    }
+    .ea-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .ea-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .ea-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .ea-tag.gold {
+      background: rgba(245, 185, 66, 0.12);
+      color: var(--gold);
+      border-color: rgba(245, 185, 66, 0.3);
+    }
+    .ea-tag.green {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--green);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+    .ea-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .ea-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+      background: rgba(245, 185, 66, 0.1);
+      border: 1px solid rgba(245, 185, 66, 0.3);
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+    .ea-desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+    .ea-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .ea-metric {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .ea-metric small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .ea-metric strong {
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+    .ea-bullets {
+      list-style: none;
+      margin-bottom: 18px;
+    }
+    .ea-bullets li {
+      font-size: 0.88rem;
+      color: #d1d5db;
+      margin-bottom: 6px;
+    }
+    .ea-bullets li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 800;
+    }
+    .ea-details {
+      margin-bottom: 18px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .ea-details summary {
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ea-details summary::-webkit-details-marker { display: none; }
+    .ea-details summary::after { content: "+"; color: var(--gold); font-size: 1.05rem; }
+    .ea-details[open] summary::after { content: "−"; }
+    .ea-details-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .ea-details-body code {
+      color: var(--gold);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+    }
+    .ea-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+    .ea-actions a {
+      flex: 1;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* Features */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+    .feature-card h3 { color: var(--gold); margin-bottom: 10px; font-size: 1.15rem; }
+    .feature-card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      position: relative;
+    }
+    .price-card.featured { border: 2px solid var(--gold); }
+    .ribbon {
+      position: absolute;
+      top: -13px;
+      right: 20px;
+      background: var(--gold);
+      color: #090a0f;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .price-amount { font-size: 2.4rem; font-weight: 800; margin: 14px 0 6px; }
+    .price-amount s { color: var(--muted); font-size: 1.2rem; font-weight: 500; margin-right: 8px; }
+    .price-list { list-style: none; margin: 20px 0 28px; }
+    .price-list li { margin-bottom: 10px; color: #d1d5db; font-size: 0.95rem; }
+    .price-list li::before { content: "✓ "; color: var(--green); font-weight: 800; }
+
+    /* Terms & Footer */
+    .terms-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .terms-box h3 { color: var(--text); margin-bottom: 12px; }
+    .terms-box p { margin-bottom: 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .socials { display: flex; gap: 18px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+    .socials a { color: var(--gold); font-weight: 600; }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .ea-metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">PROPX <span>RESEARCH</span></div>
+      <nav class="nav-links">
+        <a href="#mql5-products">MQL5 Products</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Direct Pricing</a>
+        <a href="#terms">Terms</a>
+      </nav>
+      <a href="https://razorpay.com" class="nav-cta rzp-link">Get Lifetime Access — ₹2,200</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="badge">OFFICIAL MQL5 MARKET SELLER • FOUNDING 100 PARTNER OFFER</div>
+      <h1>Rule-Based <span>MT5 Expert Advisors</span> for XAUUSD &amp; Prop Firms</h1>
+      <p>Automated Gold &amp; multi-pair execution with strict hard Stop-Loss &amp; Take-Profit protection, dynamic balance-based scaling, and zero martingale or grid recovery.</p>
+      <div class="btn-group">
+        <a href="#mql5-products" class="btn-primary">Explore Official MQL5 EAs</a>
+        <a href="#pricing" class="btn-secondary">Direct India Offer — ₹2,200</a>
+      </div>
+      <div id="refBanner" class="ref-banner">✓ Partner Referral Code Applied Automatically at Checkout</div>
+    </div>
+
+    <!-- Stats -->
+    <div id="benchmark" class="stats">
+      <div class="stat-card">
+        <div class="stat-val">+737.19%</div>
+        <div class="stat-label">1-Yr Simulated ROI (100% Tick)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">₹10L → ₹83L</div>
+        <div class="stat-label">8.37x Growth ($10K → $83.7K)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">5.36</div>
+        <div class="stat-label">Peak Recovery Factor (Master EA)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">2.95</div>
+        <div class="stat-label">Sharpe Ratio (Hard SL/TP)</div>
+      </div>
+    </div>
+
+    <!-- Official MQL5 Market Products (Auto-Synced) -->
+    <section id="mql5-products">
+      <h2>Official MQL5 Market Expert Advisors</h2>
+      <p class="section-sub">Published by <strong>Rampal Grih Dhwaj Singh (@rampalgds)</strong> on MetaQuotes MQL5 Market. Newly published EAs sync automatically when deployed with the included Netlify function.</p>
+
+      <div class="sync-bar">
+        <div class="sync-status">
+          <span id="syncDot" class="sync-dot"></span>
+          <span id="syncText">Synced with MQL5 Market Seller Profile (2 Published EAs)</span>
+        </div>
+        <a class="seller-link" href="https://www.mql5.com/en/users/rampalgds/seller" target="_blank" rel="noopener">
+          View All on MQL5.com/users/rampalgds/seller &rarr;
+        </a>
+      </div>
+
+      <div id="mql5Grid" class="mql5-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <h2>Engineered for Disciplined Execution</h2>
+      <p class="section-sub">Built for retail and prop-firm traders who want rule-based automation without blowing accounts on martingale grids.</p>
+      <div class="grid-3">
+        <div class="feature-card">
+          <h3>Hard Stop-Loss &amp; Take-Profit</h3>
+          <p>Every position is placed with immediate broker-side SL and TP levels plus trailing step protection—never leaving equity exposed.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Zero Martingale / Zero Grid</h3>
+          <p>No toxic lot doubling after losses. Includes single-position discipline, consecutive-loss calibration, and dynamic balance-based volume scaling.</p>
+        </div>
+        <div class="feature-card">
+          <h3>1-on-1 Done-For-You Setup</h3>
+          <p>Personal onboarding via WhatsApp &amp; Email within 2–12 hours, plus an optional 24/7 Cloud VPS for uninterrupted live trading &amp; mobile users.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <h2>Direct India Founding Member Pricing</h2>
+      <p class="section-sub">Lock in lifetime desktop access in INR before pricing transitions to quarterly subscriptions, or buy directly via MQL5 Market above.</p>
+      <div class="pricing-grid">
+        <div class="price-card featured">
+          <div class="ribbon">MOST POPULAR • 45% OFF</div>
+          <h3>Founding Lifetime EA</h3>
+          <div class="price-amount"><s>₹4,000</s>₹2,200</div>
+          <p style="color: var(--muted); font-size: 0.9rem;">One-time payment • Per MT5 Account ID</p>
+          <ul class="price-list">
+            <li>Custom terminal-locked <strong>.ex5</strong> Expert Advisor</li>
+            <li>Works on XAUUSD (Gold) &amp; major Forex pairs</li>
+            <li>Step-by-step Quick-Start PDF guide</li>
+            <li>1-on-1 WhatsApp &amp; Email setup support</li>
+            <li>Delivered within 2–12 hours (24h refund guarantee)</li>
+          </ul>
+          <a href="https://razorpay.com" class="btn-primary rzp-link" style="display:block; text-align:center;">Buy Lifetime EA — ₹2,200</a>
+        </div>
+
+        <div class="price-card">
+          <h3>Optional 24/7 Cloud VPS Add-On</h3>
+          <div class="price-amount">+₹600</div>
+          <p style="color: var(--muted); font-size: 0.9rem;">30-Day Managed Cloud Server Hosting</p>
+          <ul class="price-list">
+            <li>Built for 24/7 live algo execution without a PC</li>
+            <li>Ideal for mobile-only users (monitor via MT5 app)</li>
+            <li>Ultra-low latency Windows cloud server</li>
+            <li>Complete MT5 + EA installation done by our team</li>
+            <li>Select the ₹600 add-on option on checkout</li>
+          </ul>
+          <a href="https://razorpay.com" class="btn-secondary rzp-link" style="display:block; text-align:center;">Select EA + Cloud VPS</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Terms & Risk Disclosure -->
+    <section id="terms">
+      <div class="terms-box">
+        <h3>Terms, Refund Policy &amp; Risk Disclosure</h3>
+        <p><strong>1. Digital Software License &amp; Non-Refundable Policy:</strong> PropX Research provides custom-compiled desktop software utilities (.ex5 files) locked to the buyer's submitted MT5 Terminal Login ID. Due to the custom-compiled digital nature of the software, all sales are final and non-refundable once the .ex5 file has been delivered or the Cloud VPS setup has been provisioned.</p>
+        <p><strong>2. 24-Hour Delivery Guarantee:</strong> Your custom .ex5 file and Quick-Start Guide will be delivered to your registered WhatsApp or Email within 2 to 12 hours of payment. If PropX Research fails to deliver your license within 24 hours, you are entitled to a 100% full refund.</p>
+        <p><strong>3. Single-Terminal License Lock:</strong> Each license is strictly bound to the single Terminal Login ID submitted at checkout. Please verify your Terminal Login ID carefully before payment, as terminal ID changes or transfers are not included. Additional accounts require separate licenses.</p>
+        <p><strong>4. Risk Disclaimer:</strong> Trading financial markets involves substantial risk of loss. Past Strategy Tester simulations (+737.19% ROI benchmark and MQL5 tick backtests) do not guarantee future live results. PropX Research provides standalone software utilities only and is not a SEBI-registered investment advisor.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="socials">
+        <a href="https://www.mql5.com/en/users/rampalgds/seller" target="_blank" rel="noopener">MQL5 Market (@rampalgds)</a>
+        <a href="https://instagram.com/propxresearch" target="_blank" rel="noopener">Instagram (@propxresearch)</a>
+        <a href="https://t.me/propxresearch" target="_blank" rel="noopener">Telegram (@propxresearch)</a>
+        <a href="mailto:propxresearch@gmail.com">propxresearch@gmail.com</a>
+      </div>
+      <p>&copy; 2026 PropX Research &bull; Kangra, Himachal Pradesh, India &bull; All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Pre-fetched MQL5 Market Catalog (Instant load + Fallback if serverless endpoint isn't deployed yet)
+    const FALLBACK_MQL5_PRODUCTS = [
+      {
+        id: "217083",
+        title: "PropX Gold Swing Trend",
+        url: "https://www.mql5.com/en/market/product/217083",
+        price: "300 USD",
+        category: "MT5 Expert Advisor",
+        version: "v1.0",
+        activations: "5 Activations",
+        published: "15 Dec 2026",
+        badge: "FLAGSHIP SWING EA",
+        description: "Rule-based MetaTrader 5 Expert Advisor tuned around Gold (XAUUSD) market behavior to capture swing and intraday moves held 1 hour to 2 days. Enforces single-position discipline, dynamic SL/TP normalization, and progressive M5 trailing adjustments.",
+        metrics: [
+          { label: "Hold Window", value: "1h – 2 Days" },
+          { label: "Default SL / TP", value: "1.0% / 2.9%" },
+          { label: "Position Sizing", value: "Balance-Based / Fixed" },
+          { label: "Drawdown Guard", value: "0.25x Auto-Scale" }
+        ],
+        highlights: [
+          "Single-position discipline on _Symbol — zero grid or martingale",
+          "Broker stop/freeze & OrderCalcMargin validation before entry",
+          "Ratchet lot floor (MinPeakLotPct 80%) & 0.25x drawdown protection",
+          "Tuned for XAUUSD while supporting any attached chart symbol"
+        ],
+        inputs: "UseBalanceBasedLot=true | LotSize=0.01 | SL_Percent=1 | TP_Percent=2.9 | MaxConsecLosses=6 | MinPeakLotPct=80"
+      },
+      {
+        id: "218841",
+        title: "PropX Gold Swing Master EA",
+        url: "https://www.mql5.com/en/market/product/218841",
+        price: "49 USD",
+        category: "MT5 Expert Advisor",
+        version: "v2.0",
+        activations: "5 Activations",
+        published: "18 Dec 2026",
+        badge: "EARLY-BIRD RELEASE",
+        description: "PropXgoldy102v2 — Gold (XAUUSD) M5 automated trading system combining higher-timeframe bias & regime filtering with precision M5 entries and locked percentage risk controls (SL 1.2% / TP 0.9%). Supports Standard, Raw/ECN, and Cent accounts.",
+        metrics: [
+          { label: "2026 M5 Backtest Net", value: "+$27,702.90" },
+          { label: "Recovery / Sharpe", value: "5.36 / 2.95" },
+          { label: "Win Rate (594 Trades)", value: "65.32%" },
+          { label: "Max Equity DD", value: "12.12%" }
+        ],
+        highlights: [
+          "Balanced two-way win rate: Long 65.20% (296) / Short 65.44% (298)",
+          "100% tick history tested (Jan–Dec 2026, ICMarketsSC-MT5-3, 1,366,711 ticks)",
+          "Avg holding time 8h 47m (~11–12 trades/week, no hyper-scalping noise)",
+          "Session buffer, stale-tick filter & closed-market backoff built in"
+        ],
+        inputs: "LotSize=0.1 (0.01 to start) | SL_Percent=1.2 | TP_Percent=0.9 | MaxTickAgeSec=120 | SessionBufferSec=120 | MarketClosedBackoff=300"
+      }
+    ];
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = text;
+      return node;
+    }
+
+    function renderMql5Products(products) {
+      const grid = document.getElementById("mql5Grid");
+      grid.innerHTML = "";
+
+      products.forEach((p) => {
+        const card = el("article", "ea-card");
+
+        // Top tags
+        const topWrap = el("div");
+        const metaRow = el("div", "ea-meta-row");
+        metaRow.appendChild(el("span", "ea-tag", p.category || "MT5 Expert Advisor"));
+        if (p.badge) metaRow.appendChild(el("span", "ea-tag gold", p.badge));
+        if (p.version) metaRow.appendChild(el("span", "ea-tag green", p.version + (p.activations ? " • " + p.activations : "")));
+        topWrap.appendChild(metaRow);
+
+        // Title + Price
+        const head = el("div", "ea-head");
+        head.appendChild(el("h3", "ea-title", p.title));
+        head.appendChild(el("div", "ea-price", p.price || "View Price"));
+        topWrap.appendChild(head);
+
+        // Description
+        topWrap.appendChild(el("p", "ea-desc", p.description));
+
+        // Metrics grid (when available)
+        if (Array.isArray(p.metrics) && p.metrics.length > 0) {
+          const mGrid = el("div", "ea-metrics");
+          p.metrics.forEach((m) => {
+            const box = el("div", "ea-metric");
+            box.appendChild(el("small", "", m.label));
+            box.appendChild(el("strong", "", m.value));
+            mGrid.appendChild(box);
+          });
+          topWrap.appendChild(mGrid);
+        }
+
+        // Highlights
+        if (Array.isArray(p.highlights) && p.highlights.length > 0) {
+          const ul = el("ul", "ea-bullets");
+          p.highlights.forEach((h) => ul.appendChild(el("li", "", h)));
+          topWrap.appendChild(ul);
+        }
+
+        // Expandable default inputs
+        if (p.inputs) {
+          const det = el("details", "ea-details");
+          det.appendChild(el("summary", "", "Default MT5 Input Parameters"));
+          const body = el("div", "ea-details-body");
+          body.appendChild(el("code", "", p.inputs));
+          det.appendChild(body);
+          topWrap.appendChild(det);
+        }
+
+        card.appendChild(topWrap);
+
+        // Action buttons
+        const actions = el("div", "ea-actions");
+        const mqlBtn = el("a", "btn-primary", "View on MQL5 Market");
+        mqlBtn.href = p.url;
+        mqlBtn.target = "_blank";
+        mqlBtn.rel = "noopener";
+        actions.appendChild(mqlBtn);
+
+        const directBtn = el("a", "btn-secondary", "Direct INR Offer");
+        directBtn.href = "#pricing";
+        actions.appendChild(directBtn);
+
+        card.appendChild(actions);
+        grid.appendChild(card);
+      });
+    }
+
+    // Merge live MQL5 feed with enriched local metadata so known EAs keep backtest tables
+    // AND any brand-new EA uploaded to MQL5 automatically appears as a new card!
+    async function syncMql5Catalog() {
+      renderMql5Products(FALLBACK_MQL5_PRODUCTS);
+      const syncDot = document.getElementById("syncDot");
+      const syncText = document.getElementById("syncText");
+
+      try {
+        const res = await fetch("/api/mql5-products", { headers: { "Accept": "application/json" } });
+        if (!res.ok) throw new Error("Endpoint unavailable");
+        const data = await res.json();
+        if (!data || !Array.isArray(data.products) || data.products.length === 0) {
+          throw new Error("No products returned");
+        }
+
+        const localById = new Map(FALLBACK_MQL5_PRODUCTS.map((p) => [String(p.id), p]));
+        const merged = data.products.map((liveItem) => {
+          const enriched = localById.get(String(liveItem.id));
+          if (enriched) {
+            return {
+              ...enriched,
+              title: liveItem.title || enriched.title,
+              price: liveItem.price || enriched.price,
+              url: liveItem.url || enriched.url
+            };
+          }
+          return {
+            id: liveItem.id,
+            title: liveItem.title,
+            url: liveItem.url,
+            price: liveItem.price || "MQL5 Market",
+            category: liveItem.category || "MT5 Expert Advisor",
+            badge: "NEW ON MQL5",
+            description: liveItem.description || "Newly published MetaTrader 5 Expert Advisor by PropX Research (@rampalgds). Click below to view full specifications, screenshots, and live demo download on MQL5 Market.",
+            metrics: [],
+            highlights: [
+              "Auto-synced directly from MQL5 Seller Profile (@rampalgds)",
+              "Official MetaQuotes MQL5 Market listing with demo download"
+            ]
+          };
+        });
+
+        renderMql5Products(merged);
+        syncDot.classList.add("live");
+        const count = merged.length;
+        syncText.textContent = "Live Auto-Sync Active • " + count + " Published EA" + (count === 1 ? "" : "s") + " from MQL5 Market";
+      } catch (err) {
+        // Static mode fallback (e.g., Netlify Drop without Functions or local file preview)
+        syncText.textContent = "MQL5 Catalog Loaded (" + FALLBACK_MQL5_PRODUCTS.length + " Published EAs • Deploy via Git + Netlify Functions for Live Auto-Sync)";
+      }
+    }
+
+    // 2. Partner Referral Code Forwarding
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const refCode = params.get("partner_referral_code") || params.get("ref");
+      if (refCode) {
+        const cleanCode = refCode.trim().toUpperCase();
+        document.querySelectorAll(".rzp-link").forEach((btn) => {
+          const url = new URL(btn.href);
+          url.searchParams.set("partner_referral_code", cleanCode);
+          btn.href = url.toString();
+        });
+        const banner = document.getElementById("refBanner");
+        if (banner) {
+          banner.textContent = "✓ Partner Code (" + cleanCode + ") Applied Automatically at Checkout";
+          banner.style.display = "block";
+        }
+      }
+    })();
+
+    syncMql5Catalog();
+  </script>
+</body>
+</html>
