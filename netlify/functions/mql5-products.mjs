@@ -1,4 +1,5 @@
-// Serverless Netlify Function: Auto-fetches all published EAs from MQL5 Seller Profile
+// Serverless Netlify Function: Auto-fetches all published EAs (including cover images & prices)
+// from MQL5 Seller Profile: https://www.mql5.com/en/users/rampalgds/seller
 // Endpoint: /api/mql5-products (mapped via netlify.toml)
 
 const SELLER_URL = "https://www.mql5.com/en/users/rampalgds/seller";
@@ -19,14 +20,54 @@ function stripTags(html) {
   return decodeEntities(html.replace(/<[^>]+>/g, " "));
 }
 
+function normalizeUrl(raw) {
+  if (!raw) return "";
+  const cleaned = raw.trim().replace(/&amp;/g, "&");
+  if (!cleaned || cleaned.startsWith("data:")) return "";
+  if (cleaned.startsWith("//")) return "https:" + cleaned;
+  if (cleaned.startsWith("/")) return "https://www.mql5.com" + cleaned;
+  return cleaned;
+}
+
+function extractImageFromBlock(block) {
+  const imgTags = [...block.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
+  const candidates = [];
+
+  for (const tag of imgTags) {
+    const attrs = ["data-src", "data-lazy-src", "data-original", "src"];
+    for (const attr of attrs) {
+      const m = tag.match(new RegExp(attr + '\\s*=\\s*"([^"]+)"', "i"));
+      if (m && m[1]) {
+        const url = normalizeUrl(m[1]);
+        if (url) candidates.push(url);
+      }
+    }
+    const srcsetMatch = tag.match(/srcset\s*=\s*"([^"]+)"/i);
+    if (srcsetMatch && srcsetMatch[1]) {
+      const parts = srcsetMatch[1].split(",").map((s) => s.trim().split(/\s+/)[0]);
+      for (const p of parts) {
+        const url = normalizeUrl(p);
+        if (url) candidates.push(url);
+      }
+    }
+  }
+
+  // Prefer MQL5 CDN product logo images (e.g. c.mql5.com/31/...), skip tiny UI sprites/avatars
+  const filtered = candidates.filter(
+    (u) => !/(avatar|spacer|blank|pixel|sprite|icon-star|rating)/i.test(u)
+  );
+  const cdnHit = filtered.find((u) => /c\.mql5\.com/i.test(u));
+  return cdnHit || filtered[0] || "";
+}
+
 function extractProductFromBlock(block) {
   const linkMatch = block.match(/href="(\/en\/market\/product\/(\d+)[^"]*)"/i);
   if (!linkMatch) return null;
 
   const id = linkMatch[2];
   const url = "https://www.mql5.com/en/market/product/" + id;
+  const image = extractImageFromBlock(block);
 
-  // Collect all anchors pointing to this product ID inside the card
   const prodAnchors = [
     ...block.matchAll(
       new RegExp('<a[^>]+href="\\/en\\/market\\/product\\/' + id + '[^"]*"[^>]*>([\\s\\S]*?)<\\/a>', "gi")
@@ -50,7 +91,7 @@ function extractProductFromBlock(block) {
   }
   if (!title) title = "PropX MT5 Product #" + id;
 
-  // Price: check product price anchor first, then price class, then stripped block text
+  // Price: check product price anchor first, then price class, then stripped text
   let price = "";
   let priceAnchorIndex = -1;
   for (const a of prodAnchors) {
@@ -78,7 +119,7 @@ function extractProductFromBlock(block) {
   const catMatch = block.match(catRegex);
   const category = catMatch ? "MT5 " + stripTags(catMatch[1]) : "MT5 Expert Advisor";
 
-  // Description: check description class first, else text between category link and price anchor
+  // Description
   let description = "";
   const descClassMatch = block.match(/class="[^"]*description[^"]*"[^>]*>([\s\S]*?)<\/(?:div|p|span)>/i);
   if (descClassMatch) {
@@ -93,19 +134,16 @@ function extractProductFromBlock(block) {
     description = description.slice(0, 257).trimEnd() + "...";
   }
 
-  return { id, title, url, price, category, description };
+  return { id, title, url, image, price, category, description };
 }
 
 function parseMql5SellerHtml(html) {
   const products = [];
   const seen = new Set();
 
-  // Find start positions of full outer product-card containers (excluding child BEM classes like product-card__title)
   let starts = [...html.matchAll(/<div[^>]+class="(?:[^"]*\s)?product-card(?:\s[^"]*)?"[^>]*>/gi)].map(
     (m) => m.index
   );
-
-  // Broader fallback if MQL5 changes the outer card class name
   if (starts.length === 0) {
     starts = [...html.matchAll(/<div[^>]+class="[^"]*product-card[^"]*"[^>]*>/gi)].map((m) => m.index);
   }
