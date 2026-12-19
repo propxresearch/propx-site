@@ -19,64 +19,109 @@ function stripTags(html) {
   return decodeEntities(html.replace(/<[^>]+>/g, " "));
 }
 
+function extractProductFromBlock(block) {
+  const linkMatch = block.match(/href="(\/en\/market\/product\/(\d+)[^"]*)"/i);
+  if (!linkMatch) return null;
+
+  const id = linkMatch[2];
+  const url = "https://www.mql5.com/en/market/product/" + id;
+
+  // Collect all anchors pointing to this product ID inside the card
+  const prodAnchors = [
+    ...block.matchAll(
+      new RegExp('<a[^>]+href="\\/en\\/market\\/product\\/' + id + '[^"]*"[^>]*>([\\s\\S]*?)<\\/a>', "gi")
+    )
+  ];
+
+  // Title: prefer explicit title class, else first non-empty, non-price product anchor
+  let title = "";
+  const titleClassMatch = block.match(/class="[^"]*product-card__title[^"]*"[^>]*>([\s\S]*?)<\/a>/i);
+  if (titleClassMatch) {
+    title = stripTags(titleClassMatch[1]);
+  }
+  if (!title) {
+    for (const a of prodAnchors) {
+      const txt = stripTags(a[1]);
+      if (txt && !/^(\d+(?:[.,]\d+)?\s*USD|Free)$/i.test(txt)) {
+        title = txt;
+        break;
+      }
+    }
+  }
+  if (!title) title = "PropX MT5 Product #" + id;
+
+  // Price: check product price anchor first, then price class, then stripped block text
+  let price = "";
+  let priceAnchorIndex = -1;
+  for (const a of prodAnchors) {
+    const txt = stripTags(a[1]);
+    if (/^(\d+(?:[.,]\d+)?\s*USD|Free)$/i.test(txt)) {
+      price = txt;
+      priceAnchorIndex = a.index;
+      break;
+    }
+  }
+  if (!price) {
+    const priceClassMatch = block.match(/class="[^"]*price[^"]*"[^>]*>([\s\S]*?)<\/[a-z0-9]+>/i);
+    if (priceClassMatch) {
+      const candidate = stripTags(priceClassMatch[1]).match(/(\d+(?:[.,]\d+)?\s*USD|\bFree\b)/i);
+      if (candidate) price = candidate[1];
+    }
+  }
+  if (!price) {
+    const fallbackPrice = stripTags(block).match(/\b(\d+(?:[.,]\d+)?\s*USD|Free)\b/i);
+    if (fallbackPrice) price = fallbackPrice[1];
+  }
+
+  // Category
+  const catRegex = /<a[^>]+href="\/en\/market\/mt[45]\/[^"]*"[^>]*>([\s\S]*?)<\/a>/i;
+  const catMatch = block.match(catRegex);
+  const category = catMatch ? "MT5 " + stripTags(catMatch[1]) : "MT5 Expert Advisor";
+
+  // Description: check description class first, else text between category link and price anchor
+  let description = "";
+  const descClassMatch = block.match(/class="[^"]*description[^"]*"[^>]*>([\s\S]*?)<\/(?:div|p|span)>/i);
+  if (descClassMatch) {
+    description = stripTags(descClassMatch[1]);
+  }
+  if (!description && catMatch) {
+    const afterCat = block.indexOf(catMatch[0]) + catMatch[0].length;
+    const endIdx = priceAnchorIndex > afterCat ? priceAnchorIndex : block.length;
+    description = stripTags(block.slice(afterCat, endIdx));
+  }
+  if (description.length > 260) {
+    description = description.slice(0, 257).trimEnd() + "...";
+  }
+
+  return { id, title, url, price, category, description };
+}
+
 function parseMql5SellerHtml(html) {
   const products = [];
   const seen = new Set();
 
-  // Match each product card / market product link block on the MQL5 seller page
-  const cardRegex = /<div[^>]+class="[^"]*product-card[^"]*"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/gi;
-  let match;
+  // Find start positions of full outer product-card containers (excluding child BEM classes like product-card__title)
+  let starts = [...html.matchAll(/<div[^>]+class="(?:[^"]*\s)?product-card(?:\s[^"]*)?"[^>]*>/gi)].map(
+    (m) => m.index
+  );
 
-  while ((match = cardRegex.exec(html)) !== null) {
-    const block = match[1];
-    const linkMatch = block.match(/href="(\/en\/market\/product\/(\d+)[^"]*)"/i);
-    if (!linkMatch) continue;
-
-    const id = linkMatch[2];
-    if (seen.has(id)) continue;
-    seen.add(id);
-
-    const url = "https://www.mql5.com/en/market/product/" + id;
-    const titleMatch =
-      block.match(/class="[^"]*product-card__title[^"]*"[^>]*>([\s\S]*?)<\/a>/i) ||
-      block.match(/<a[^>]+href="\/en\/market\/product\/\d+[^"]*"[^>]*title="([^"]+)"/i) ||
-      block.match(/<a[^>]+href="\/en\/market\/product\/\d+[^"]*"[^>]*>([\s\S]*?)<\/a>/i);
-    const title = titleMatch ? stripTags(titleMatch[1]) : "PropX MT5 Product #" + id;
-
-    const priceMatch = block.match(/(\d+(?:[.,]\d+)?\s*USD|Free)/i);
-    const price = priceMatch ? priceMatch[1].replace(/\s+/g, " ").trim() : "View on MQL5";
-
-    const catMatch = block.match(/href="\/en\/market\/mt[45]\/[^"]*"[^>]*>([\s\S]*?)<\/a>/i);
-    const category = catMatch ? "MT5 " + stripTags(catMatch[1]) : "MT5 Expert Advisor";
-
-    const descMatch = block.match(/class="[^"]*product-card__description[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
-    const description = descMatch ? stripTags(descMatch[1]).slice(0, 260) : "";
-
-    products.push({ id, title, url, price, category, description });
+  // Broader fallback if MQL5 changes the outer card class name
+  if (starts.length === 0) {
+    starts = [...html.matchAll(/<div[^>]+class="[^"]*product-card[^"]*"[^>]*>/gi)].map((m) => m.index);
   }
 
-  // Fallback parser if MQL5 changes its card CSS class names
-  if (products.length === 0) {
-    const anchorRegex = /<a[^>]+href="(\/en\/market\/product\/(\d+)[^"]*)"[^>]*>([\s\S]*?)<\/a>/gi;
-    while ((match = anchorRegex.exec(html)) !== null) {
-      const id = match[2];
-      const text = stripTags(match[3]);
-      if (!text || /^(Free|\d+\s*USD)$/i.test(text) || seen.has(id)) continue;
-      seen.add(id);
+  const footerIdx = html.search(/<footer\b/i);
 
-      // Look ahead nearby in HTML for a price
-      const slice = html.slice(match.index, match.index + 1600);
-      const priceMatch = slice.match(/(\d+(?:[.,]\d+)?\s*USD|Free)/i);
+  for (let i = 0; i < starts.length; i++) {
+    const start = starts[i];
+    const nextStart = i + 1 < starts.length ? starts[i + 1] : html.length;
+    const hardCap = footerIdx > start ? Math.min(nextStart, footerIdx) : Math.min(nextStart, start + 8000);
+    const block = html.slice(start, hardCap);
 
-      products.push({
-        id,
-        title: text,
-        url: "https://www.mql5.com/en/market/product/" + id,
-        price: priceMatch ? priceMatch[1].replace(/\s+/g, " ").trim() : "View on MQL5",
-        category: "MT5 Expert Advisor",
-        description: ""
-      });
-    }
+    const parsed = extractProductFromBlock(block);
+    if (!parsed || seen.has(parsed.id)) continue;
+    seen.add(parsed.id);
+    products.push(parsed);
   }
 
   return products;
