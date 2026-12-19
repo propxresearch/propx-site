@@ -155,7 +155,7 @@
     .ref-banner {
       display: none;
       margin: 20px auto 0;
-      max-width: 560px;
+      max-width: 580px;
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(16, 185, 129, 0.38);
       color: #6ee7b7;
@@ -313,7 +313,7 @@
       line-height: 1.24;
     }
 
-    /* Per-EA Dual Pricing Strip (MQL5 USD vs Direct INR Razorpay) */
+    /* Per-EA Dual Pricing Strip */
     .ea-pricing-strip {
       display: flex;
       justify-content: space-between;
@@ -429,9 +429,15 @@
       border: 1px solid rgba(16, 185, 129, 0.3);
       border-radius: 8px;
       padding: 6px 10px;
-      margin-bottom: 12px;
+      margin-bottom: 2px;
       font-weight: 600;
       text-align: center;
+    }
+    .ea-vps-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 2px;
     }
     .ea-actions {
       display: flex;
@@ -461,24 +467,6 @@
     }
     .feature-card h3 { color: var(--gold); margin-bottom: 10px; font-size: 1.15rem; }
     .feature-card p { color: var(--muted); font-size: 0.95rem; }
-
-    /* Optional VPS Add-On */
-    .vps-card {
-      max-width: 760px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 30px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 24px;
-      align-items: center;
-    }
-    .vps-price { font-size: 2.3rem; font-weight: 800; color: var(--gold); margin: 8px 0 4px; }
-    .price-list { list-style: none; margin: 16px 0 0; }
-    .price-list li { margin-bottom: 8px; color: #d1d5db; font-size: 0.93rem; }
-    .price-list li::before { content: "✓ "; color: var(--green); font-weight: 800; }
 
     /* Terms & Footer */
     .terms-box {
@@ -518,7 +506,6 @@
     @media (max-width: 720px) {
       .nav-links { display: none; }
       .ea-metrics { grid-template-columns: 1fr; }
-      .vps-card { grid-template-columns: 1fr; }
       .mql5-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -537,7 +524,6 @@
       <nav class="nav-links">
         <a href="#mql5-products">Expert Advisors</a>
         <a href="#features">Features</a>
-        <a href="#vps-addon">Cloud VPS</a>
         <a href="#terms">Terms</a>
       </nav>
       <a href="#mql5-products" class="nav-cta">View EAs &amp; Pricing</a>
@@ -550,12 +536,12 @@
       <div class="hero-logo-box">
         <img src="data:image/jpeg;base64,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SR66br1X08jI/tO2fgX/AJqeRkf2nbPwL/zVHC3fnX5+CY1oqMU4bp8+/oMeuM91sUdZUM6ZC97CRH0NeGuIDmjqd2IGx3K7F2qp6GyVVXTQ+dNFGXMj0T1H4du66/kZH9p2z8C/81PIyP7Ttn4F/wCap4StbWvz8FXUTqa9O1+X/D55Fc6m10VPLTS08PmTiN81RE6RkbelztkNIPctA9fdfO43i4UuBPvUdF0VopmzfRpAT0OIGwRsHts+49O+l2PIyP7Ttn4F/wCankZH9p2z8C/81Q6PPzr8/BeFaKUU4Xs7v19DmpuUtLijrmIjVTiAPbHAwnzXkDpa0An1JA9T96/FsulXW4m24T0ZgrWxO82ne1zemVuw4a0TrY7didEL9eRkf2nbPwL/AM1PIyP7Ttn4F/5qnhK/61+fgrxY6baN73v6djDwXGou9isFwq42MnfXjfQwtHYSN20Ek6I999x9620eiw5tlzqaylkuNwpZIqeXzmx09M6MucAQNkvd2777D96zCmdlGMb3sUnJSnKSVk3yCIixkBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAf//Z" alt="PropX Research" />
       </div>
-      <div class="badge">OFFICIAL MQL5 MARKET SELLER • PER-EA DIRECT INR &amp; MQL5 LICENSING</div>
+      <div class="badge">OFFICIAL MQL5 MARKET SELLER • DIRECT INR &amp; MQL5 LICENSING</div>
       <h1>Rule-Based <span>MT5 Expert Advisors</span> for XAUUSD &amp; Prop Firms</h1>
       <p>Automated Gold &amp; multi-pair execution with strict hard Stop-Loss &amp; Take-Profit protection, dynamic balance-based scaling, and zero martingale or grid recovery.</p>
       <div class="btn-group">
         <a href="#mql5-products" class="btn-primary">Choose Your Expert Advisor &darr;</a>
-        <a href="#vps-addon" class="btn-secondary">Optional 24/7 Cloud VPS (+₹600)</a>
+        <a href="#features" class="btn-secondary">How It Works &amp; Setup</a>
       </div>
       <div id="refBanner" class="ref-banner">✓ Partner Referral Code Applied Automatically to All Razorpay Links</div>
     </div>
@@ -583,7 +569,7 @@
     <!-- Official MQL5 Market Products + Individual Per-EA Razorpay Checkouts -->
     <section id="mql5-products">
       <h2>Official MT5 Expert Advisors &amp; Pricing</h2>
-      <p class="section-sub">Each Expert Advisor has its own dedicated pricing and checkout link (Direct INR via Razorpay or Official MQL5 Market). New EAs published by <strong>@rampalgds</strong> appear here automatically.</p>
+      <p class="section-sub">Choose Direct INR checkout via Razorpay (with optional 24/7 Cloud VPS add-on inside checkout) or buy via Official MQL5 Market. New EAs published by <strong>@rampalgds</strong> sync here automatically.</p>
 
       <div class="sync-bar">
         <div class="sync-status">
@@ -612,33 +598,8 @@
           <p>No toxic lot doubling after losses. Includes single-position discipline, consecutive-loss calibration, and dynamic balance-based volume scaling.</p>
         </div>
         <div class="feature-card">
-          <h3>1-on-1 Done-For-You Setup</h3>
-          <p>Personal onboarding via WhatsApp &amp; Email within 2–12 hours, plus an optional 24/7 Cloud VPS for uninterrupted live trading &amp; mobile users.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Optional Cloud VPS Add-On -->
-    <section id="vps-addon">
-      <h2>Optional 24/7 Managed Cloud VPS</h2>
-      <p class="section-sub">Run any PropX Expert Advisor 24/7 with zero PC downtime—ideal for mobile-only traders monitoring trades from the MT5 app.</p>
-      <div class="vps-card">
-        <div>
-          <span class="ea-tag gold">30-DAY MANAGED HOSTING</span>
-          <h3 style="font-size:1.35rem; margin-top:10px;">24/7 Windows MT5 Cloud VPS</h3>
-          <ul class="price-list">
-            <li>Built for uninterrupted 24/7 live algo execution without a PC</li>
-            <li>Ultra-low latency Windows cloud server</li>
-            <li>Complete MT5 + PropX EA installation done by our team</li>
-            <li>Compatible with any PropX EA license above</li>
-          </ul>
-        </div>
-        <div style="text-align:center; background:var(--card-2); border:1px solid var(--border); border-radius:14px; padding:22px;">
-          <div style="font-size:0.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;">Add-On Price</div>
-          <div class="vps-price">+₹600</div>
-          <div style="font-size:0.84rem; color:var(--muted); margin-bottom:16px;">Per 30 Days • Full Setup Included</div>
-          <div id="vpsRefPill" class="ea-ref-pill" style="display:none;"></div>
-          <a id="vpsCheckoutBtn" href="#" target="_blank" rel="noopener" class="btn-primary" style="display:block; width:100%;">Add 24/7 Cloud VPS — ₹600</a>
+          <h3>1-on-1 Setup &amp; Optional 24/7 VPS</h3>
+          <p>Personal onboarding via WhatsApp &amp; Email within 2–12 hours. No PC? Select the optional <strong>24/7 Managed Cloud VPS (+₹600/30 days)</strong> right inside Razorpay checkout for full mobile-app monitoring.</p>
         </div>
       </div>
     </section>
@@ -673,24 +634,24 @@
 
   <script>
     // =========================================================================
-    // 1. PER-EA RAZORPAY CHECKOUT & PRICING CONFIG (EDIT ONLY THIS BLOCK!)
-    //    - Each EA gets its own unique Razorpay Payment Page URL & INR price.
-    //    - Partner referral codes (?ref=CODE or ?partner_referral_code=CODE)
-    //      are AUTOMATICALLY attached to EVERY Razorpay URL below!
-    //    - When you upload a 3rd EA to MQL5, it auto-appears on the site with
-    //      its MQL5 image & buy link; add its MQL5 ID here whenever you create
-    //      a separate Direct INR Razorpay page for it.
+    // 1. PER-EA RAZORPAY CHECKOUT & PRICING CONFIG (EDIT THIS BLOCK LATER)
+    //    - All EAs currently point to DEFAULT_RAZORPAY_URL.
+    //    - When you add a new product or create separate Razorpay pages later,
+    //      just update each EA's razorpayUrl & inrPrice below.
+    //    - NEVER add ?partner_referral_code= here! Partner codes (?ref=CODE)
+    //      are attached AUTOMATICALLY to every Razorpay link for referred visitors.
     // =========================================================================
     const PROPX_LOGO_FALLBACK = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCADIAMgDASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAcIBQYBBAkDAv/EAEkQAAEDBAECBAIGBQcICwAAAAEAAgMEBQYRBxIhCBMxQVFhFCJVcZTTFRgygdIWQmKRlaHRIzM1OFKCkpMXV3JzdISio7O0wf/EABsBAQACAwEBAAAAAAAAAAAAAAABAgMEBQYH/8QAMREAAgECBAQFAwMFAQAAAAAAAAECAxEEBRIhEzFBUQYiYZHRUnGhMoHwFCNiscFy/9oADAMBAAIRAxEAPwC/yIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAItQteZXev5Hr8ZqsFvtBSUwcYrzM1hpajWvQg9t77DufiAtX5Gvd8wvNrZk1bybbrLjEkjIZrRWW7z3zEd3iNzB1lxHv6N7eo7LBPERjHX0Ts+lvex1sNk9atXWGulKUdSW8tW10loUt32dvWxK6LS4MqbnWOw3LjHKbNOYalv0g1MD5mln86NzQ5r43EdwSPb0WYyrLLPhmOPvt+fURUMb2sklhp3zeX1HQc4MBIb8T6K6qxacr7d+hrSy+uqkaGl8Ru2iz1J9mrc30M4i6lrudvvVmprtaquKroqqNs0M8R22RhGwQu2rppq6NSUZQk4yVmgiIpKhERAEREAREQBERAEREAREQBERAEREB166aemtdTUUtK6qnjic+OBrg0yuAJDQT2Gzob+arTi3MHPN75RpbbPgzWUb6lsdVSPt0sIpoy7TnGZx7Fo2dnsSPTurOSPZFE6SR7WMaC5znHQAHqSVjrVkWP318zLJfLdcnQHUoo6lkxj+HV0k6WpiKMqko6ajjboup38nzGjg6Ffi4SNbUrKUr+Tn27/ALPbmRPy54gaXjfJWY3brCbrchC2eZ0s3kxRNdvpHYEucQN+wHbusPjOa4V4k7XUYhlmOzW+5UbPpkJgqOrQ2Gl8UmgQR1AFrgQQR6+0g8h8NYXyTUw117hqqe4Qs8ptbRSCOQs2SGu2CHAEnWxsbOisfieBcX8JNlrv0vDR1dY3yjXXitY2R7QQehm+kAb0SAPhv0WnOlinXfEknS7Pt8no8Ljshp5VBYOnUWYK1pRbvqvzVna1ulr/AOyJ7Lm3EHAma3iz2KPJr7Wve2mrqouiMcRjJ/ybf2A4gk7OvXttdKkxu+59yPW59wxyIC6eo8+rt12mlhmoy492SR6c2WE6IA1rXbvrawnLXC19dlNdmOCQDJMfucz6oOtjxO+B7iS9vS0kub1EkFu9b0da79rw54PnlDzJS32ay3K12qnhmjq5qyF0DZWuboRgOALj1dLvTt07XJTqutHDTp2hfa11b1TPoNSnl9PLKudYXFasQ6dp8RxlqaSvCUHyd1ZJW6c1ztdeTfqDD5DjNBbqm6Qxt8mlneYIJCCOpocAenY3r23rayFtnq6q0U1RX0JoaqSJr5qUyNkMLyO7OpvZ2j22PVU3za1cy8Wcu11+tdbfa2lqat9RT1kRkqYKljnFwjlYNgEA9JaQPTbT6Kds4zLlWzY5jWW4ziMdxopaZst4s7onuqoXOa12m6OwB9Ydmkg62NenapY9Nz1xknHmuf7/AM6HzTH+E5U4YZYavTqKtdqV9LvZNwd3Zdlez1bO3IlxF1LZW/pKy0dx+jT030mFk3kVDOiSPqaD0uHs4b0R8V210k7q6PEyi4txfNBERSVCIiAIiIAiIgCIiAIiIAiIgCIiA0blvC7vn/F9XjVlu7LbUTSRvLpOry5mtOzG8t7hp7fH0HYhaXwhwVVcZXesv96u9PV3Kop/orYaNrhDEwuDiSXaLnEtHsAO/rtTai1Z4OlOsq8l5kdzD+I8dh8uqZVSmlSm7tWV3y687bIH0XnzzZW3iu56yX9NvldLT1joIGSb1HAP82Gj2aWkO7epJK9ARUQGpNOJozMB1GPqHUB8deq0vOeI8G5DnjqsitTjWxtDG1tLKYZun/ZLh+0PkQdey1s0wc8XSUKb3TO54D8S4fw/j5V8XTbjKNrq11undXts7b7/AAVt8Kd6vNNyvVWClfK+1VVFJPUQ7+pG9hb0ya9ierp377+QW/8AiY5IzPD7pY7NjNxltcFVBJUS1ULQXyOa4NDA4g6A3s67nYUv4PxriHHdDNT4xbPIfPrz6mV5lml16Bzz30N+g0PkutydxnZeTsTFpucj6WpgeZaOujaHPgfrR7H9ppHYt9+3oQCsEMDXp4J0Iy83p/q51MT4qyrG+KIZnWof2OTUkm3s1qcd07O22+y7kQ8C883nJcmjwrNZ2VVXUNcaG4hgje9zRsxSBugT0gkOAHoQfUFTzl2U2vC8OrMlvIqDQ0gaZPo8Zkf9ZwaND73BQRxp4aLziPKNDk18yG31NLbnmaCKjY8Plf0lrerq7NA6t6G96Via6gorna57bcKaKppKiMxTQSt6myNI0QR7hZ8uWKVBxrfq3tff3OZ4ynkcs2hVyzei0nNR8qvfdRutrq3SyfsdLG8lsuW41TX7H65lZQ1AJZI3YIIOi1wPdrgexB7hZZa5hmDY7gNkntGM0stNSTVDqp0ckzpdPcADouJIGmjstjXQp69K4nPrbkePxqw6rz/pW3Tv5dVr26Xttf7BERXNYIiIAiIgCIiAIiIAiIgCIiAIiIAsJmVTdqPjy+VdhjMl0ioJn0rWjZMoYS3Q9zv0CzaKsldNGSjUVOpGbV7NOz5P0Z5mUF4v0GTw3u3XCtN684SRVTXudNJKT22fVxJ7EH13pelVvfVSWqmkrYxHUuiYZWD0a/pHUB+/aw0GB4XTZOcjp8VtEV1Luv6YylYJOr3dvXZ3z9VsS5mWZfPB6tUr3Pc+N/F9DxE6HBocPQndu197bbdFbb78kcOc1jC97g1rRsknQAWJs2U41kUlRHYb/bbm6nd0zNo6lkpjPz6T2+9atzdS3it4DyWmsTJn1bqUbZCCXvjD2mRo13JLA7t791Vbw1Q3abxA26a0h5p4YJvp7o/2GwlhADtfF/RoH3HyVsVj5UcRToKN1Lr/ADsYcj8JUszybF5pKtplRvaPeyvv/wCuS9e5elU2h8SnIFo5bq33x8MtljrpIJ7V5DWmCJshaeh4HV1tA33JBI9Phcn27qMMp4C47y3NhlFyoaqKre9slTFSzeXFVuHvI3R7nQBLSN+6vmFDEVFF4eVmn7mDwjmeUYKdaGcUOJCcbJ2TcX6Xta/dbppepJkUjJoWSxuDmPAc0j3B9F+1w1rWMDWgBoGgB6BcroHkH6BERCAiIgCIiAIiIAiIgCLo3m7UVhx2uvdxe5lHQ076mdzGlxDGNLnEAdz2B7KIf1ruGtf6ZuX9mzfwoCbEUJjxW8NE6/TVxHzNtm/hW5YjzJxpnNa2hxvLKKorXDbaOXqgmd9zJAC7920BvSLVs85CxnjfHoL3lVVPT0c1QKZjoYHTEvLXOA00b9Gnuo8/Wt4a+2bl/Zs38KAmxFCjPFXw0+QNN8uDAf5zrbPof+lSHiHI2EZ7BJJiWSUVzMQ6pIo3FssY+Lo3AOA+ZCA2hEWi51zDx7x08U+T5BFFWlvW2gp2meoI9j0N2Wj5u0EBvS61Lb6GhdKaKip6Yyu65DDG1nW74nQ7n5lQKPGJxYanyzbsmEfp5v0OPX9Xmb/uUn4NyvgXIsbm4rkEFVUsb1yUcrTDOwfExuAJHzGx80sSpNJpPmboixGT5JasQxGvyW9yyRW+hi86d8cZkcG7A7NHc+oUVfrW8Ng/6ZuX9mzfwoQTYihQeK3hou0b1cR8zbZv4Vu+H8s8d55U/RcWyqiravp6vohLopte58t4Djr5AoDdEUfZ9zTgXGt9prRldfV09VU0/wBJjbDSSTAs6i3e2ggd2nstTPiu4aAJ/TNy/s2b+FATai0DKuZcFw3FbFkN9r6qKgvkYlonx0kkjntLGv7tA236rh6rUv1reG/tm5f2bN/CgJsRYvHL/bcqxSgyKzyvkoK+FtRA97CxzmO9CWnuPuKyiAIiIAiIgMbkFmpsjxO52Cskljp7hSyUkr4iA9rXtLSW7BG9H4Lzm5mwW18ccv1uJ2aqq6mkp4IJWyVbmukJezqOy0Af3L0rXn54qP8AWbu//hKT/wCJAbNxP4ZrVyVxJRZbPllwt1TUyTR+THTRyRs6JHMB7kE76d+qhfNsUuvHfJVwxiuqga22TtLKqnJZ1AgPZIz3adEH4g/cpz4h8SmL8bcN0WKV+P3mtrqaSeTrpzEIndcjngbc7Y7Eb7KDs+zCv5E5NueV1dIIZ7jM0R0sO39DQ0MjjHbbjpoHp3PsgLmY/YqHxG+F7FzmFxr4Z4pfMqJ6JzGvknhMkJceppH1geo9vUqilxgZR3WspoyXMgnkjaXepDXEDf8AUvR3gzEa/COBbBYrrCYbgI3VNTEfWN8rzIWH5tDgD8wV5z3obyO5j41c4/8AccgLUTeDKinxz6Vas5rDWvgEkUdVRs8ouLdhri07A322PT4FVmxbIrvhOeW/ILXO+nrrfUhx6XftAO0+N3xa4baR77Uv1ni55MqMdfa6KgsFvcYhC2rp4ZHSxjWtt6nlvV8yCsDwTw5deT8zhuVSGx45b6lj6+ofIC+ZwIf5LW73t3bbiNAE+p7IC4nNXI7+OOGKzI6EN/SVQWUtvbINgTSA6cR7hrQ52vfp17qg2LY1k3KPJkNmoZ31l3ucrpZ6ureToftPlld66A//AAD1Cs541ZZW4piFM0kQvrah7h7dTYgB/c5y03wZQQP5ZyCoe1pmitLWx79QHTN6tf8AC1AbNL4KacWU+TyBObiGbBfQNEBdr00HdQG/fZPyVabnb8o4z5KmoJZpbXfrNU/Vnp392OGi17D7tcCD8CDoj1C9SFQzxc08EPiIEsQAfNaaZ8uvdwdI0b/c0f1IC0GMXG3c++GdjbpJLSC7UrqS4CkIDopmO1J0dQIHduxsHs4KjXKuJW/BeYr3idrnqZ6ShkjZHJUkGRwdEx52QAPVx9la3wbSTu4Su8b9+Uy8yeX++GIn+9Vx8Rf+s/ln/fw//XjQEjcdeFm157w/aMu/lhX0FXcYHS+T9FjkijIe5uvUOI+r8VAt9tN6wLkWts8lWae7WasMbaqleWlr2HbZGH1Gxoj7+6sNxr4osXwLhazYpPjd5rrhbqd0TnRuiZDI4vc7s4u2B9Yd+n9yr1kl8uud8jXC/SUZfcbxWmRtJTNLiXuIDI2D1PYNaPc6QFvLvxbQ+I3iXHeQ6q7VdBkT7GIIms6fozpmucXF7enq0X9Q7EaB+SpvX2mpx/KprNktvqYJqOo8mtpGuDJRo/Wa1xBGyPR2iO4PcL0n4pxapwrhjHMYrSPpVFRNbOAdgSu294B99OcR+5Vp8ZMOGR5JZJaUFuWSRn6V5Oul1KNhhl/pdWw336Q7fYBAfTxB3fji5eHDAhZrtW1s0cAZZo2vYHGNrGxyPqB09i3o6dDX1z8AVG3A/Cs3LORVc1ymqqLHqBvTPVU+g+SYj6sTC4EbA+s46Ohofzgopo4G1lypqOashpI5ZWxGoqCfLgDnAF7td+kb2dfAr074+w+yYJx5bcbx/pfSQRBxqBompe7u6VxHqXE7+7QHYBAd7EsaosOwi14vbpp5qW3U7aaKScgvc1voXEADf3BZlEQBERAEREB8qmpp6Ojlq6ueKnp4WGSSaVwYxjQNlziewAHuV57eJa6Wy8eIu6V9ouNJX0j6Wla2opZmyxuIj0QHNJHZX0zCyzZJx9fMep5o4ZbjQT0jJZAS1jpIy0EgdyBtVHHgtzANAGZ2IfdTTIBwlwxxBn3HlsrMiv8AO3I6mWdrrbBdY4nkMe4N1Frq/YaD/erG4ZwZxjglwjuVixqI3CPuytrJHVErD8Wl5Iafm0BQtxr4eK7jDmWz5TfM5x2RlF5j3UzGvjlcHxPYCOo9u7vf4FWZ/lNjv23Qf89v+KyKjUauov2K6l3Ptdb1ZrFRtqr3dqG2wPeI2y1k7IWOd69ILiBvQPb5LyvvD2yX65SRuDmuqpnNc07BBkcQQr8864rb+WOP6LH7Zl1koJaevZWGSqf1tLWxvboBp9frj+pV+/VVuH/Wdif/AAyf4qeBU+l+w1x7kg808d8d5H4f6jJ+P6PHzdLEyKoqZLJ5RLoukeayQR9thpLxvv8AUPxKg3gHkmDjTl6G4XWpkhsldEaS4FjS8Nb6xyFo7npd8O+nO0rO8F8eWzi3HMhtN+yzH7tFdpWOLac9LegRljmuDj33tRJmHhbpHZBPUYJn2PMtsji+Kkukzmvp9/zA9gd1tHsSAdeu/VOBU+l+w1x7kq+Iu0UXKPhsgy3EZ2XSK3TC5wS04J86AB0cvT22dAl3+4VV3hDkmLi7lmnv9bHLLbKiF1HXNhG3CJxBD2j3LXNade42Fe7CnY1ifG1kxb9OWyQW+hipXubMOl7msAcRv2J2f3qBeSPDXg99u814wLMbVY5Z3F8ltqXB9L1H1MZaeqMf0dOHw16JwKn0v2GuPcmKfxB8OQWM3T+Xlskj6eoQxFzp3dvQRa6t/IhUV5UzqTkjli6ZX9HfBTzubFSwO7ujhYOlgOv5x7uIHu4hb3H4YcydU+XJl+Exxb/zv6Se7t/2RHtTNxVwBx3hF3p8hyfK7fkF3p3CSCMObHS07x6ODSSXuHsXdh663opwKn0v2GqPc3/g7F2cY+He3w5HNDbZ5A+43B9VII2QOlIIa9ztAdLehp37gqmvPtfQXTxH5RX22tp6yklmiMdRTSNkjeBBGDpzSQe4I/crwcmQ2fOeJb7iVFktqpZ7jTGBk08gcxh6gdkA7Poqs/qq1++3J2JgfDpk/wAU4FT6X7DXHubLw/wZw1nXHdjrrtf6iTI6undLU22mu0bHtLXuB/yQHW0aAP71YXCuGON+P6sV2N41BHXgForqh7qicA+vS95PT/u6UJ8NcJf9GnLFPllxz7G66CKmmgMNP1NeS8AA7cddtKyn8psd+26D/nt/xTgVPpfsNce5r/IfJ+KcdYxX3C7XSjdXU0HmxWttQ0VFQ53ZjWs31aLu3VrQAJ9lQG3R3fmPm5hv16pqSrvNX11VdUytjjgZ2GmdRHo3TGM9z0j4qyPNnDTeUeT25RbM8xyghFFFS+VU9T37Y55J20619Yf1LR7N4Yqy25JbblLyVisjKSrhqHMa2TbgyRriBs+vZOBU+l+w1x7nR8SXC1i49nt1/wATmp6e3VLGwTWySceax7QG+cxpO3td26tejjv0d22vwy8701vpI+O83ucVPSxNJtVxq5AxkbR3NO97uwA9WE/Nv+yt+5x4qdzVerCcey6yUsluina6OfcjpOssO2hp9uk7+9RZ+pdmJGjmdiP/AJaZUlGUXaSsSmnyLmUtVS11FFWUVTDU00zBJFNC8PZI09w5rh2IPxC+y1/BsfnxXjWw41UzxTzW2ghpHyxNLWvLGBpIB7gdlsCqSEREAREQBERAavVVddQUuQ1drpW1Fb9OiZGwt6urqjgb37t9A4nuQPmF3L1crvbcKkuMFC2e5MjjJpoWmUF5c0ODRtvVrZ13G9eoX2fbrnDcaqot1wpomVLxI+OopjJp4aGbBD29iGjsd91z5GR/ads/Av8AzVlqQU3dTtsu/b7GSlVUFFOF7O/3Xb7fJ+aq5VtPh7bk2CN1UYo3Oa0Oexhd09TtAdRa3Zdr1IC/dhuFTcrY+apEbi2V0bJ4mOYydo9Hta7ZA769T6HRI0uPIyP7Ttn4F/5qeRkf2nbPwL/zVXhK99a/PwHVi4OOje/P/h88ZrrxcbBHW3qjjpZ5D1MjZsfUIBGxs6Pr237AkAnQ4xa6Vl4xuKvrmxMne4h0cbekM/okdTu/36PyC+vkZH9p2z8C/wDNTyMj+07Z+Bf+aoVFK3nX5+CZ14y1Wha7v9ue387HFDdpK3D2XZkbXVBpzI6JoOhIG7LNevYjS4ku0rsJfeqSJs030QzsjaCQ53Tvp16+vb4r9eRkf2nbPwL/AM1PIyP7Utn4F/5qnhf5r8/BDqxvfR1v+3Y/GRXOvtNuhqbfbzXPMwbJC3fUY9OLi3X87Q7A+p7e64nutZHhcd2ZTA1L4I5HRlj9Rl3T1EtH1tN2SR66br1X08jI/tO2fgX/AJqeRkf2nbPwL/zVHC3fnX5+CY1oqMU4bp8+/oMeuM91sUdZUM6ZC97CRH0NeGuIDmjqd2IGx3K7F2qp6GyVVXTQ+dNFGXMj0T1H4du66/kZH9p2z8C/81PIyP7Ttn4F/wCap4StbWvz8FXUTqa9O1+X/D55Fc6m10VPLTS08PmTiN81RE6RkbelztkNIPctA9fdfO43i4UuBPvUdF0VopmzfRpAT0OIGwRsHts+49O+l2PIyP7Ttn4F/wCankZH9p2z8C/81Q6PPzr8/BeFaKUU4Xs7v19DmpuUtLijrmIjVTiAPbHAwnzXkDpa0An1JA9T96/FsulXW4m24T0ZgrWxO82ne1zemVuw4a0TrY7didEL9eRkf2nbPwL/AM1PIyP7Ttn4F/5qnhK/61+fgrxY6baN73v6djDwXGou9isFwq42MnfXjfQwtHYSN20Ek6I999x9620eiw5tlzqaylkuNwpZIqeXzmx09M6MucAQNkvd2777D96zCmdlGMb3sUnJSnKSVk3yCIixkBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAf//Z";
+    const DEFAULT_RAZORPAY_URL = "https://pages.razorpay.com/propxresearchMT5";
 
     const EA_CHECKOUT_CONFIG = {
       // EA #1: PropX Gold Swing Trend (MQL5 Product ID: 217083 | 300 USD on MQL5)
       "217083": {
-        inrPrice: "",              // Optional: e.g. "₹12,000" (leave "" to show "Buy Direct (INR)")
-        inrMrp: "",                // Optional crossed-out MRP, e.g. "₹24,000"
+        inrPrice: "₹2,200",        // Edit later when this EA gets its own INR price
+        inrMrp: "₹4,000",          // Optional crossed-out MRP (leave "" to hide)
         badge: "FLAGSHIP SWING EA",
-        razorpayUrl: "https://pages.razorpay.com/REPLACE_WITH_SWING_TREND_LINK",
-        customImage: ""            // Leave blank to auto-load official MQL5 EA cover image
+        razorpayUrl: "https://pages.razorpay.com/propxresearchMT5",
+        customImage: ""            // Leave blank to auto-load official MQL5 cover image
       },
 
       // EA #2: PropX Gold Swing Master EA (MQL5 Product ID: 218841 | 49 USD on MQL5)
@@ -698,19 +659,22 @@
         inrPrice: "₹2,200",        // Direct India Founding Price
         inrMrp: "₹4,000",          // Crossed-out MRP
         badge: "FOUNDING 45% OFF",
-        razorpayUrl: "https://pages.razorpay.com/REPLACE_WITH_SWING_MASTER_LINK",
-        customImage: ""            // Leave blank to auto-load official MQL5 EA cover image
-      },
-
-      // Optional 24/7 Managed Cloud VPS Add-On (Separate Razorpay Checkout Link)
-      "vps": {
-        inrPrice: "₹600",
-        razorpayUrl: "https://pages.razorpay.com/REPLACE_WITH_CLOUD_VPS_LINK"
+        razorpayUrl: "https://pages.razorpay.com/propxresearchMT5",
+        customImage: ""            // Leave blank to auto-load official MQL5 cover image
       }
+
+      // When you add a 3rd EA on MQL5 later, add a new block with its MQL5 Product ID:
+      // "NEW_MQL5_ID": {
+      //   inrPrice: "₹3,500",
+      //   inrMrp: "₹6,000",
+      //   badge: "NEW RELEASE",
+      //   razorpayUrl: "https://pages.razorpay.com/your-new-ea-link",
+      //   customImage: ""
+      // }
     };
 
     // =========================================================================
-    // 2. PARTNER REFERRAL CODE ENGINE (Works Across ALL Unique Razorpay Links)
+    // 2. PARTNER REFERRAL CODE ENGINE (Applies Automatically to ALL Razorpay Links)
     // =========================================================================
     function getPartnerRefCode() {
       const params = new URLSearchParams(window.location.search);
@@ -742,28 +706,13 @@
       }
     }
 
-    // Show top referral banner & wire VPS Razorpay button with partner code
-    (function initReferralUI() {
-      if (ACTIVE_REF_CODE) {
-        const banner = document.getElementById("refBanner");
-        if (banner) {
-          banner.textContent = "✓ Partner Code (" + ACTIVE_REF_CODE + ") Active — Applied Automatically to Every EA & VPS Checkout";
-          banner.style.display = "block";
-        }
-        const vpsPill = document.getElementById("vpsRefPill");
-        if (vpsPill) {
-          vpsPill.textContent = "✓ Partner Code (" + ACTIVE_REF_CODE + ") applied";
-          vpsPill.style.display = "block";
-        }
+    if (ACTIVE_REF_CODE) {
+      const banner = document.getElementById("refBanner");
+      if (banner) {
+        banner.textContent = "✓ Partner Code (" + ACTIVE_REF_CODE + ") Active — Applied Automatically at Checkout";
+        banner.style.display = "block";
       }
-      const vpsBtn = document.getElementById("vpsCheckoutBtn");
-      if (vpsBtn && EA_CHECKOUT_CONFIG.vps) {
-        vpsBtn.href = buildPartnerRazorpayUrl(EA_CHECKOUT_CONFIG.vps.razorpayUrl);
-        if (EA_CHECKOUT_CONFIG.vps.inrPrice) {
-          vpsBtn.textContent = "Add 24/7 Cloud VPS — " + EA_CHECKOUT_CONFIG.vps.inrPrice;
-        }
-      }
-    })();
+    }
 
     // =========================================================================
     // 3. ENRICHED MQL5 METADATA + INSTANT FALLBACK CATALOG
@@ -832,6 +781,7 @@
 
       products.forEach((p) => {
         const cfg = EA_CHECKOUT_CONFIG[String(p.id)] || {};
+        const checkoutUrl = cfg.razorpayUrl || DEFAULT_RAZORPAY_URL;
         const card = el("article", "ea-card");
         const topWrap = el("div");
 
@@ -871,14 +821,14 @@
         topRow.appendChild(titleBlock);
         topWrap.appendChild(topRow);
 
-        // Dual Pricing Strip: Direct INR Price (unique per EA) + Official MQL5 USD Price
+        // Dual Pricing Strip: MQL5 USD Price + Direct INR License
         const pricingStrip = el("div", "ea-pricing-strip");
         const mqlPriceCol = el("div", "ea-price-col");
         mqlPriceCol.appendChild(el("small", "", "MQL5 Market Price"));
         mqlPriceCol.appendChild(el("div", "val-usd", p.price || "View on MQL5"));
         pricingStrip.appendChild(mqlPriceCol);
 
-        if (cfg.razorpayUrl) {
+        if (checkoutUrl) {
           const inrCol = el("div", "ea-price-col");
           inrCol.style.textAlign = "right";
           inrCol.appendChild(el("small", "", "Direct India License (INR)"));
@@ -931,7 +881,7 @@
         // Per-EA Checkout Actions (with automatic partner referral code forwarding!)
         const actions = el("div", "ea-actions");
 
-        if (cfg.razorpayUrl) {
+        if (checkoutUrl) {
           if (ACTIVE_REF_CODE) {
             actions.appendChild(el("div", "ea-ref-pill", "✓ Partner Code (" + ACTIVE_REF_CODE + ") applied to this checkout"));
           }
@@ -940,15 +890,18 @@
             "btn-primary rzp-link",
             cfg.inrPrice ? "Buy Direct (Razorpay) — " + cfg.inrPrice : "Buy Direct in INR (Razorpay)"
           );
-          rzpBtn.href = buildPartnerRazorpayUrl(cfg.razorpayUrl);
+          rzpBtn.href = buildPartnerRazorpayUrl(checkoutUrl);
           rzpBtn.target = "_blank";
           rzpBtn.rel = "noopener";
           actions.appendChild(rzpBtn);
+          actions.appendChild(
+            el("div", "ea-vps-note", "Optional 24/7 Cloud VPS (+₹600/30 days) selectable inside checkout")
+          );
         }
 
         const mqlBtn = el(
           "a",
-          cfg.razorpayUrl ? "btn-secondary" : "btn-primary",
+          checkoutUrl ? "btn-secondary" : "btn-primary",
           "Buy / Free Demo on MQL5 Market" + (p.price && /USD|Free/i.test(p.price) ? " (" + p.price + ")" : "")
         );
         mqlBtn.href = p.url;
@@ -987,7 +940,7 @@
               image: liveItem.image || enriched.image
             };
           }
-          // Brand-new EA published on MQL5 automatically renders with its live title, image, price & description!
+          // Brand-new EA published on MQL5 automatically renders with its live title, image, price & description
           return {
             id: liveItem.id,
             title: liveItem.title,
