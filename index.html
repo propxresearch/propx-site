@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PropX Research | Rule-Based MT5 Expert Advisors for XAUUSD &amp; Prop Firms</title>
   <meta name="description" content="PropX Research rule-based MetaTrader 5 (MT5) Expert Advisors for XAUUSD &amp; Prop Firms. Featuring PropX Gold Swing Trend &amp; PropX Gold Swing Master EA on MQL5 Market." />
+  <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABAAEADASIAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAAAAMFBAYHCAL/xAAsEAABAwQCAQQCAgEFAAAAAAABAgMRAAQFBhIhFAcTIjEVQTJhUSRxkZKh/8QAGQEBAQADAQAAAAAAAAAAAAAAAAECBAUD/8QAIhEAAgIBBAIDAQAAAAAAAAAAAAECESEDBBIxBUEiYYHB/9oADAMBAAIRAxEAPwD2XSlKAUpVXmc/jMOybjIvG2t0PoZcfdHBpsqEpJUqBBJAkT2QP81HJRVsz09KerLjBWy0pWLaZC0un3Ldp5JuGkpU61I5Nz9BQH0f6rKomn0SUXF00KUpVMRSlKArNrDqtcv0M4leXWtlSBZJfDJfB6KeZICeie65l6oM47TMbZZxrH7Gsv2gxSbGxvSpi0SWzCuJBBWk/wASeioA/ddgrXtexexWex5u9yufF/jrt1CrC0DIT4qQDIn9/r/if3Wtr6XPC7fvGPs7Pit8trcp1xjlxuSc7pccWlXd0veXhHNNJRcYLcbLTXtmuLjMXB/IPOX2JH+sZ4fBsuciv3G+KlAkx9p7iK67r9552Ht7k3LVyspKXHWmlNpUtJKVQhXafkD0fqtetbrYdgxObdawiMBmbR9+0xlzeIDgWkRxdHU8Vf1I/wB62fFC9GMtRklMqvQyjyCzPtlyBy4z3EzFY7aHDC6/f6z281uXuGpzSU8J04vOW38YpU7VZdVXVVk0pSts4BFeeR4j3ie15HBXte7PDnHx5R3ExMV5+tfWrerbXV7RlMTrL2JtsucXcs27jrdypYI5KQFEgjvr/wBr0De+R4j3iBo3HBXtB0kI5x8eUdxMTFcT9LvSS2wGTvb3eMTr2SvRcG9tbhhbqy0oqlQKXIRxSYIME99n6oD42f1T3rF7ltGFZb05DGDYF2lV4480t9lSeaEJ+XbvEiRET9VZXXqrsWYGo4fU8FZt5/Ycf+QcGRcV7Fo0JEnjClSUqI/qOjNUG2elGX2nd9py+aOATbZRhTVo6grU/ZraSA04ARAJAT7nf0TFW93o+9pe1ba7TI4g7hhrNVhdIeSrxbtnkQkch8gqD2YEk/qO7RaZNbepW5MW24YLKYzCsbTrloL8KQpxVpc28BSiBPIK4kR39qExBqu171Z3i4u9XayeM1so2thz8aq1cd5sOhPwLyCSeHKJj9TB6ism00PbLu12/OZC+w93tey2QskttcxaW1t0hQBHyUYHRiJSJmTWZ6V+nLGna95K8JgXNwYaW3a3qVuLQsqT8CsqMpJ7B4AdfVKFMo0erPqIcodUOFwSdw/LC08Asv8At+P7XLyOfKOE9zP8f1Nd2sfK8JjzfZ8r20+97M8OcfLjPcTMT3FcBs/THe27y12Wzy2GG6/lXb1/ILuHS0/bLQAlkpCY4yFCIEJHRn679ZeT4bPmBoXPtp94NElHOPlxnuJmJqEJqhdtm3FlZ5AkQYURNTUqp0CDxGoI5Od/fzPdPFbmeTv/AHNT0pyYIE2jSTKS4DEdLIp4jUzycn/PM1PSnJghatmm1haQqQIEqPQqalKlg//Z" />
   <style>
     :root {
       --bg: #090a0f;
@@ -27,21 +28,46 @@
       line-height: 1.6;
     }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
     /* Navbar */
     header {
       border-bottom: 1px solid var(--border);
-      padding: 16px 0;
+      padding: 14px 0;
       position: sticky;
       top: 0;
-      background: rgba(9, 10, 15, 0.92);
+      background: rgba(9, 10, 15, 0.94);
       backdrop-filter: blur(10px);
       z-index: 50;
     }
     .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px; }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 3px;
+      object-fit: contain;
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      flex-shrink: 0;
+    }
+    .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.5px; line-height: 1.1; }
     .brand span { color: var(--gold); }
+    .brand-sub {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
     .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.9rem; color: var(--muted); }
     .nav-links a:hover { color: var(--text); }
     .nav-cta {
@@ -56,7 +82,26 @@
     .nav-cta:hover { background: var(--gold-dark); }
 
     /* Hero */
-    .hero { text-align: center; padding: 70px 0 54px; }
+    .hero { text-align: center; padding: 64px 0 52px; }
+    .hero-logo-box {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 20px;
+      border-radius: 18px;
+      background: #ffffff;
+      padding: 6px;
+      border: 2px solid rgba(245, 185, 66, 0.55);
+      box-shadow: 0 12px 32px rgba(245, 185, 66, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+    }
     .badge {
       display: inline-block;
       background: rgba(245, 185, 66, 0.12);
@@ -66,30 +111,30 @@
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     h1 {
       font-size: clamp(2rem, 4.5vw, 3.2rem);
       font-weight: 800;
       line-height: 1.18;
-      max-width: 820px;
-      margin: 0 auto 20px;
+      max-width: 840px;
+      margin: 0 auto 18px;
     }
     h1 span { color: var(--gold); }
     .hero p {
       color: var(--muted);
       font-size: 1.08rem;
       max-width: 680px;
-      margin: 0 auto 30px;
+      margin: 0 auto 28px;
     }
     .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
     .btn-primary {
       background: linear-gradient(135deg, var(--gold), var(--gold-dark));
       color: #090a0f;
-      padding: 15px 28px;
+      padding: 14px 26px;
       border-radius: 10px;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.98rem;
       box-shadow: 0 10px 25px rgba(245, 185, 66, 0.22);
       transition: transform 0.15s;
       display: inline-block;
@@ -99,18 +144,23 @@
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 15px 24px;
+      padding: 14px 22px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       transition: border-color 0.2s;
       display: inline-block;
     }
     .btn-secondary:hover { border-color: var(--gold); }
     .ref-banner {
       display: none;
-      margin-top: 18px;
-      color: var(--green);
+      margin: 20px auto 0;
+      max-width: 560px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      color: #6ee7b7;
+      padding: 10px 16px;
+      border-radius: 10px;
       font-size: 0.9rem;
       font-weight: 600;
     }
@@ -120,7 +170,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 18px;
-      margin: 20px 0 66px;
+      margin: 18px 0 62px;
     }
     .stat-card {
       background: var(--card);
@@ -135,7 +185,7 @@
     /* Sections */
     section { padding: 56px 0; border-top: 1px solid var(--border); }
     h2 { text-align: center; font-size: 2rem; margin-bottom: 12px; }
-    .section-sub { text-align: center; color: var(--muted); max-width: 660px; margin: 0 auto 36px; }
+    .section-sub { text-align: center; color: var(--muted); max-width: 680px; margin: 0 auto 36px; }
 
     /* MQL5 Catalog Section */
     .sync-bar {
@@ -148,7 +198,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px 18px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
       font-size: 0.88rem;
     }
     .sync-status {
@@ -164,6 +214,7 @@
       border-radius: 50%;
       background: var(--gold);
       box-shadow: 0 0 10px rgba(245, 185, 66, 0.7);
+      flex-shrink: 0;
     }
     .sync-dot.live {
       background: var(--green);
@@ -178,14 +229,14 @@
 
     .mql5-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 24px;
     }
     .ea-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 26px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -195,23 +246,51 @@
       border-color: rgba(245, 185, 66, 0.55);
       transform: translateY(-2px);
     }
-    .ea-head {
+    .ea-top-row {
       display: flex;
-      justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .ea-thumb-wrap {
+      width: 82px;
+      height: 82px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #171b28;
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ea-thumb-wrap.fallback-logo {
+      background: #ffffff;
+      padding: 6px;
+    }
+    .ea-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ea-thumb-wrap.fallback-logo img {
+      object-fit: contain;
+    }
+    .ea-title-block {
+      flex: 1;
+      min-width: 0;
     }
     .ea-meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 8px;
     }
     .ea-tag {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.12);
       color: var(--blue);
@@ -228,24 +307,52 @@
       border-color: rgba(16, 185, 129, 0.3);
     }
     .ea-title {
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       font-weight: 800;
       color: var(--text);
-      line-height: 1.25;
+      line-height: 1.24;
     }
-    .ea-price {
-      font-size: 1.35rem;
+
+    /* Per-EA Dual Pricing Strip (MQL5 USD vs Direct INR Razorpay) */
+    .ea-pricing-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .ea-price-col small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .ea-price-col .val-gold {
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--gold);
-      white-space: nowrap;
-      background: rgba(245, 185, 66, 0.1);
-      border: 1px solid rgba(245, 185, 66, 0.3);
-      padding: 6px 12px;
-      border-radius: 10px;
     }
+    .ea-price-col .val-gold s {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-right: 6px;
+    }
+    .ea-price-col .val-usd {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #e5e7eb;
+    }
+
     .ea-desc {
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       margin-bottom: 16px;
     }
     .ea-metrics {
@@ -266,15 +373,15 @@
       color: var(--muted);
     }
     .ea-metric strong {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       color: var(--text);
     }
     .ea-bullets {
       list-style: none;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .ea-bullets li {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: #d1d5db;
       margin-bottom: 6px;
     }
@@ -284,12 +391,12 @@
       font-weight: 800;
     }
     .ea-details {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 14px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
     }
     .ea-details summary {
@@ -312,20 +419,31 @@
     .ea-details-body code {
       color: var(--gold);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
+      word-break: break-word;
+    }
+    .ea-ref-pill {
+      font-size: 0.78rem;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      font-weight: 600;
+      text-align: center;
     }
     .ea-actions {
       display: flex;
+      flex-direction: column;
       gap: 10px;
-      flex-wrap: wrap;
       margin-top: auto;
     }
     .ea-actions a {
-      flex: 1;
       text-align: center;
-      padding: 12px 14px;
+      padding: 13px 16px;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
     }
 
@@ -344,37 +462,22 @@
     .feature-card h3 { color: var(--gold); margin-bottom: 10px; font-size: 1.15rem; }
     .feature-card p { color: var(--muted); font-size: 0.95rem; }
 
-    /* Pricing */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 24px;
-      max-width: 820px;
+    /* Optional VPS Add-On */
+    .vps-card {
+      max-width: 760px;
       margin: 0 auto;
-    }
-    .price-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 32px;
-      position: relative;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
     }
-    .price-card.featured { border: 2px solid var(--gold); }
-    .ribbon {
-      position: absolute;
-      top: -13px;
-      right: 20px;
-      background: var(--gold);
-      color: #090a0f;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-    .price-amount { font-size: 2.4rem; font-weight: 800; margin: 14px 0 6px; }
-    .price-amount s { color: var(--muted); font-size: 1.2rem; font-weight: 500; margin-right: 8px; }
-    .price-list { list-style: none; margin: 20px 0 28px; }
-    .price-list li { margin-bottom: 10px; color: #d1d5db; font-size: 0.95rem; }
+    .vps-price { font-size: 2.3rem; font-weight: 800; color: var(--gold); margin: 8px 0 4px; }
+    .price-list { list-style: none; margin: 16px 0 0; }
+    .price-list li { margin-bottom: 8px; color: #d1d5db; font-size: 0.93rem; }
     .price-list li::before { content: "✓ "; color: var(--green); font-weight: 800; }
 
     /* Terms & Footer */
@@ -395,12 +498,28 @@
       color: var(--muted);
       font-size: 0.9rem;
     }
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .footer-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 3px;
+      object-fit: contain;
+    }
     .socials { display: flex; gap: 18px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
     .socials a { color: var(--gold); font-weight: 600; }
 
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
       .nav-links { display: none; }
       .ea-metrics { grid-template-columns: 1fr; }
+      .vps-card { grid-template-columns: 1fr; }
+      .mql5-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -408,28 +527,37 @@
 
   <header>
     <div class="container nav">
-      <div class="brand">PROPX <span>RESEARCH</span></div>
+      <a href="#top" class="brand-wrap">
+        <img class="brand-logo" src="data:image/jpeg;base64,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SR66br1X08jI/tO2fgX/AJqeRkf2nbPwL/zVHC3fnX5+CY1oqMU4bp8+/oMeuM91sUdZUM6ZC97CRH0NeGuIDmjqd2IGx3K7F2qp6GyVVXTQ+dNFGXMj0T1H4du66/kZH9p2z8C/81PIyP7Ttn4F/wCap4StbWvz8FXUTqa9O1+X/D55Fc6m10VPLTS08PmTiN81RE6RkbelztkNIPctA9fdfO43i4UuBPvUdF0VopmzfRpAT0OIGwRsHts+49O+l2PIyP7Ttn4F/wCankZH9p2z8C/81Q6PPzr8/BeFaKUU4Xs7v19DmpuUtLijrmIjVTiAPbHAwnzXkDpa0An1JA9T96/FsulXW4m24T0ZgrWxO82ne1zemVuw4a0TrY7didEL9eRkf2nbPwL/AM1PIyP7Ttn4F/5qnhK/61+fgrxY6baN73v6djDwXGou9isFwq42MnfXjfQwtHYSN20Ek6I999x9620eiw5tlzqaylkuNwpZIqeXzmx09M6MucAQNkvd2777D96zCmdlGMb3sUnJSnKSVk3yCIixkBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAf//Z" alt="PropX Research Logo" />
+        <div>
+          <div class="brand">PROPX <span>RESEARCH</span></div>
+          <span class="brand-sub">Propelling Ideas</span>
+        </div>
+      </a>
       <nav class="nav-links">
-        <a href="#mql5-products">MQL5 Products</a>
+        <a href="#mql5-products">Expert Advisors</a>
         <a href="#features">Features</a>
-        <a href="#pricing">Direct Pricing</a>
+        <a href="#vps-addon">Cloud VPS</a>
         <a href="#terms">Terms</a>
       </nav>
-      <a href="https://razorpay.com" class="nav-cta rzp-link">Get Lifetime Access — ₹2,200</a>
+      <a href="#mql5-products" class="nav-cta">View EAs &amp; Pricing</a>
     </div>
   </header>
 
-  <main class="container">
+  <main id="top" class="container">
     <!-- Hero -->
     <div class="hero">
-      <div class="badge">OFFICIAL MQL5 MARKET SELLER • FOUNDING 100 PARTNER OFFER</div>
+      <div class="hero-logo-box">
+        <img src="data:image/jpeg;base64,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SR66br1X08jI/tO2fgX/AJqeRkf2nbPwL/zVHC3fnX5+CY1oqMU4bp8+/oMeuM91sUdZUM6ZC97CRH0NeGuIDmjqd2IGx3K7F2qp6GyVVXTQ+dNFGXMj0T1H4du66/kZH9p2z8C/81PIyP7Ttn4F/wCap4StbWvz8FXUTqa9O1+X/D55Fc6m10VPLTS08PmTiN81RE6RkbelztkNIPctA9fdfO43i4UuBPvUdF0VopmzfRpAT0OIGwRsHts+49O+l2PIyP7Ttn4F/wCankZH9p2z8C/81Q6PPzr8/BeFaKUU4Xs7v19DmpuUtLijrmIjVTiAPbHAwnzXkDpa0An1JA9T96/FsulXW4m24T0ZgrWxO82ne1zemVuw4a0TrY7didEL9eRkf2nbPwL/AM1PIyP7Ttn4F/5qnhK/61+fgrxY6baN73v6djDwXGou9isFwq42MnfXjfQwtHYSN20Ek6I999x9620eiw5tlzqaylkuNwpZIqeXzmx09M6MucAQNkvd2777D96zCmdlGMb3sUnJSnKSVk3yCIixkBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAf//Z" alt="PropX Research" />
+      </div>
+      <div class="badge">OFFICIAL MQL5 MARKET SELLER • PER-EA DIRECT INR &amp; MQL5 LICENSING</div>
       <h1>Rule-Based <span>MT5 Expert Advisors</span> for XAUUSD &amp; Prop Firms</h1>
       <p>Automated Gold &amp; multi-pair execution with strict hard Stop-Loss &amp; Take-Profit protection, dynamic balance-based scaling, and zero martingale or grid recovery.</p>
       <div class="btn-group">
-        <a href="#mql5-products" class="btn-primary">Explore Official MQL5 EAs</a>
-        <a href="#pricing" class="btn-secondary">Direct India Offer — ₹2,200</a>
+        <a href="#mql5-products" class="btn-primary">Choose Your Expert Advisor &darr;</a>
+        <a href="#vps-addon" class="btn-secondary">Optional 24/7 Cloud VPS (+₹600)</a>
       </div>
-      <div id="refBanner" class="ref-banner">✓ Partner Referral Code Applied Automatically at Checkout</div>
+      <div id="refBanner" class="ref-banner">✓ Partner Referral Code Applied Automatically to All Razorpay Links</div>
     </div>
 
     <!-- Stats -->
@@ -452,15 +580,15 @@
       </div>
     </div>
 
-    <!-- Official MQL5 Market Products (Auto-Synced) -->
+    <!-- Official MQL5 Market Products + Individual Per-EA Razorpay Checkouts -->
     <section id="mql5-products">
-      <h2>Official MQL5 Market Expert Advisors</h2>
-      <p class="section-sub">Published by <strong>Rampal Grih Dhwaj Singh (@rampalgds)</strong> on MetaQuotes MQL5 Market. Newly published EAs sync automatically when deployed with the included Netlify function.</p>
+      <h2>Official MT5 Expert Advisors &amp; Pricing</h2>
+      <p class="section-sub">Each Expert Advisor has its own dedicated pricing and checkout link (Direct INR via Razorpay or Official MQL5 Market). New EAs published by <strong>@rampalgds</strong> appear here automatically.</p>
 
       <div class="sync-bar">
         <div class="sync-status">
           <span id="syncDot" class="sync-dot"></span>
-          <span id="syncText">Synced with MQL5 Market Seller Profile (2 Published EAs)</span>
+          <span id="syncText">Connecting to MQL5 Market Seller Profile (@rampalgds)...</span>
         </div>
         <a class="seller-link" href="https://www.mql5.com/en/users/rampalgds/seller" target="_blank" rel="noopener">
           View All on MQL5.com/users/rampalgds/seller &rarr;
@@ -490,38 +618,27 @@
       </div>
     </section>
 
-    <!-- Pricing -->
-    <section id="pricing">
-      <h2>Direct India Founding Member Pricing</h2>
-      <p class="section-sub">Lock in lifetime desktop access in INR before pricing transitions to quarterly subscriptions, or buy directly via MQL5 Market above.</p>
-      <div class="pricing-grid">
-        <div class="price-card featured">
-          <div class="ribbon">MOST POPULAR • 45% OFF</div>
-          <h3>Founding Lifetime EA</h3>
-          <div class="price-amount"><s>₹4,000</s>₹2,200</div>
-          <p style="color: var(--muted); font-size: 0.9rem;">One-time payment • Per MT5 Account ID</p>
+    <!-- Optional Cloud VPS Add-On -->
+    <section id="vps-addon">
+      <h2>Optional 24/7 Managed Cloud VPS</h2>
+      <p class="section-sub">Run any PropX Expert Advisor 24/7 with zero PC downtime—ideal for mobile-only traders monitoring trades from the MT5 app.</p>
+      <div class="vps-card">
+        <div>
+          <span class="ea-tag gold">30-DAY MANAGED HOSTING</span>
+          <h3 style="font-size:1.35rem; margin-top:10px;">24/7 Windows MT5 Cloud VPS</h3>
           <ul class="price-list">
-            <li>Custom terminal-locked <strong>.ex5</strong> Expert Advisor</li>
-            <li>Works on XAUUSD (Gold) &amp; major Forex pairs</li>
-            <li>Step-by-step Quick-Start PDF guide</li>
-            <li>1-on-1 WhatsApp &amp; Email setup support</li>
-            <li>Delivered within 2–12 hours (24h refund guarantee)</li>
-          </ul>
-          <a href="https://razorpay.com" class="btn-primary rzp-link" style="display:block; text-align:center;">Buy Lifetime EA — ₹2,200</a>
-        </div>
-
-        <div class="price-card">
-          <h3>Optional 24/7 Cloud VPS Add-On</h3>
-          <div class="price-amount">+₹600</div>
-          <p style="color: var(--muted); font-size: 0.9rem;">30-Day Managed Cloud Server Hosting</p>
-          <ul class="price-list">
-            <li>Built for 24/7 live algo execution without a PC</li>
-            <li>Ideal for mobile-only users (monitor via MT5 app)</li>
+            <li>Built for uninterrupted 24/7 live algo execution without a PC</li>
             <li>Ultra-low latency Windows cloud server</li>
-            <li>Complete MT5 + EA installation done by our team</li>
-            <li>Select the ₹600 add-on option on checkout</li>
+            <li>Complete MT5 + PropX EA installation done by our team</li>
+            <li>Compatible with any PropX EA license above</li>
           </ul>
-          <a href="https://razorpay.com" class="btn-secondary rzp-link" style="display:block; text-align:center;">Select EA + Cloud VPS</a>
+        </div>
+        <div style="text-align:center; background:var(--card-2); border:1px solid var(--border); border-radius:14px; padding:22px;">
+          <div style="font-size:0.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em;">Add-On Price</div>
+          <div class="vps-price">+₹600</div>
+          <div style="font-size:0.84rem; color:var(--muted); margin-bottom:16px;">Per 30 Days • Full Setup Included</div>
+          <div id="vpsRefPill" class="ea-ref-pill" style="display:none;"></div>
+          <a id="vpsCheckoutBtn" href="#" target="_blank" rel="noopener" class="btn-primary" style="display:block; width:100%;">Add 24/7 Cloud VPS — ₹600</a>
         </div>
       </div>
     </section>
@@ -530,9 +647,9 @@
     <section id="terms">
       <div class="terms-box">
         <h3>Terms, Refund Policy &amp; Risk Disclosure</h3>
-        <p><strong>1. Digital Software License &amp; Non-Refundable Policy:</strong> PropX Research provides custom-compiled desktop software utilities (.ex5 files) locked to the buyer's submitted MT5 Terminal Login ID. Due to the custom-compiled digital nature of the software, all sales are final and non-refundable once the .ex5 file has been delivered or the Cloud VPS setup has been provisioned.</p>
-        <p><strong>2. 24-Hour Delivery Guarantee:</strong> Your custom .ex5 file and Quick-Start Guide will be delivered to your registered WhatsApp or Email within 2 to 12 hours of payment. If PropX Research fails to deliver your license within 24 hours, you are entitled to a 100% full refund.</p>
-        <p><strong>3. Single-Terminal License Lock:</strong> Each license is strictly bound to the single Terminal Login ID submitted at checkout. Please verify your Terminal Login ID carefully before payment, as terminal ID changes or transfers are not included. Additional accounts require separate licenses.</p>
+        <p><strong>1. Digital Software License &amp; Non-Refundable Policy:</strong> PropX Research provides custom-compiled desktop software utilities (.ex5 files) locked to the buyer's submitted MT5 Terminal Login ID (or purchased directly via MQL5 Market under MetaQuotes licensing terms). Due to the custom-compiled digital nature of direct licenses, all direct sales are final and non-refundable once the .ex5 file has been delivered or the Cloud VPS setup has been provisioned.</p>
+        <p><strong>2. 24-Hour Delivery Guarantee:</strong> For direct INR purchases, your custom .ex5 file and Quick-Start Guide will be delivered to your registered WhatsApp or Email within 2 to 12 hours of payment. If PropX Research fails to deliver your license within 24 hours, you are entitled to a 100% full refund.</p>
+        <p><strong>3. Single-Terminal License Lock (Direct Purchases):</strong> Each direct license is bound to the single Terminal Login ID submitted at checkout. Please verify your Terminal Login ID carefully before payment. MQL5 Market purchases follow MetaQuotes' standard activation count (5 activations).</p>
         <p><strong>4. Risk Disclaimer:</strong> Trading financial markets involves substantial risk of loss. Past Strategy Tester simulations (+737.19% ROI benchmark and MQL5 tick backtests) do not guarantee future live results. PropX Research provides standalone software utilities only and is not a SEBI-registered investment advisor.</p>
       </div>
     </section>
@@ -540,6 +657,10 @@
 
   <footer>
     <div class="container">
+      <div class="footer-brand">
+        <img src="data:image/jpeg;base64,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SR66br1X08jI/tO2fgX/AJqeRkf2nbPwL/zVHC3fnX5+CY1oqMU4bp8+/oMeuM91sUdZUM6ZC97CRH0NeGuIDmjqd2IGx3K7F2qp6GyVVXTQ+dNFGXMj0T1H4du66/kZH9p2z8C/81PIyP7Ttn4F/wCap4StbWvz8FXUTqa9O1+X/D55Fc6m10VPLTS08PmTiN81RE6RkbelztkNIPctA9fdfO43i4UuBPvUdF0VopmzfRpAT0OIGwRsHts+49O+l2PIyP7Ttn4F/wCankZH9p2z8C/81Q6PPzr8/BeFaKUU4Xs7v19DmpuUtLijrmIjVTiAPbHAwnzXkDpa0An1JA9T96/FsulXW4m24T0ZgrWxO82ne1zemVuw4a0TrY7didEL9eRkf2nbPwL/AM1PIyP7Ttn4F/5qnhK/61+fgrxY6baN73v6djDwXGou9isFwq42MnfXjfQwtHYSN20Ek6I999x9620eiw5tlzqaylkuNwpZIqeXzmx09M6MucAQNkvd2777D96zCmdlGMb3sUnJSnKSVk3yCIixkBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAf//Z" alt="PropX Research Logo" />
+        <strong style="color:var(--text);">PROPX RESEARCH</strong>
+      </div>
       <div class="socials">
         <a href="https://www.mql5.com/en/users/rampalgds/seller" target="_blank" rel="noopener">MQL5 Market (@rampalgds)</a>
         <a href="https://instagram.com/propxresearch" target="_blank" rel="noopener">Instagram (@propxresearch)</a>
@@ -551,23 +672,117 @@
   </footer>
 
   <script>
-    // 1. Pre-fetched MQL5 Market Catalog (Instant load + Fallback if serverless endpoint isn't deployed yet)
+    // =========================================================================
+    // 1. PER-EA RAZORPAY CHECKOUT & PRICING CONFIG (EDIT ONLY THIS BLOCK!)
+    //    - Each EA gets its own unique Razorpay Payment Page URL & INR price.
+    //    - Partner referral codes (?ref=CODE or ?partner_referral_code=CODE)
+    //      are AUTOMATICALLY attached to EVERY Razorpay URL below!
+    //    - When you upload a 3rd EA to MQL5, it auto-appears on the site with
+    //      its MQL5 image & buy link; add its MQL5 ID here whenever you create
+    //      a separate Direct INR Razorpay page for it.
+    // =========================================================================
+    const PROPX_LOGO_FALLBACK = "data:image/jpeg;base64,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SR66br1X08jI/tO2fgX/AJqeRkf2nbPwL/zVHC3fnX5+CY1oqMU4bp8+/oMeuM91sUdZUM6ZC97CRH0NeGuIDmjqd2IGx3K7F2qp6GyVVXTQ+dNFGXMj0T1H4du66/kZH9p2z8C/81PIyP7Ttn4F/wCap4StbWvz8FXUTqa9O1+X/D55Fc6m10VPLTS08PmTiN81RE6RkbelztkNIPctA9fdfO43i4UuBPvUdF0VopmzfRpAT0OIGwRsHts+49O+l2PIyP7Ttn4F/wCankZH9p2z8C/81Q6PPzr8/BeFaKUU4Xs7v19DmpuUtLijrmIjVTiAPbHAwnzXkDpa0An1JA9T96/FsulXW4m24T0ZgrWxO82ne1zemVuw4a0TrY7didEL9eRkf2nbPwL/AM1PIyP7Ttn4F/5qnhK/61+fgrxY6baN73v6djDwXGou9isFwq42MnfXjfQwtHYSN20Ek6I999x9620eiw5tlzqaylkuNwpZIqeXzmx09M6MucAQNkvd2777D96zCmdlGMb3sUnJSnKSVk3yCIixkBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAf//Z";
+
+    const EA_CHECKOUT_CONFIG = {
+      // EA #1: PropX Gold Swing Trend (MQL5 Product ID: 217083 | 300 USD on MQL5)
+      "217083": {
+        inrPrice: "",              // Optional: e.g. "₹12,000" (leave "" to show "Buy Direct (INR)")
+        inrMrp: "",                // Optional crossed-out MRP, e.g. "₹24,000"
+        badge: "FLAGSHIP SWING EA",
+        razorpayUrl: "https://pages.razorpay.com/REPLACE_WITH_SWING_TREND_LINK",
+        customImage: ""            // Leave blank to auto-load official MQL5 EA cover image
+      },
+
+      // EA #2: PropX Gold Swing Master EA (MQL5 Product ID: 218841 | 49 USD on MQL5)
+      "218841": {
+        inrPrice: "₹2,200",        // Direct India Founding Price
+        inrMrp: "₹4,000",          // Crossed-out MRP
+        badge: "FOUNDING 45% OFF",
+        razorpayUrl: "https://pages.razorpay.com/REPLACE_WITH_SWING_MASTER_LINK",
+        customImage: ""            // Leave blank to auto-load official MQL5 EA cover image
+      },
+
+      // Optional 24/7 Managed Cloud VPS Add-On (Separate Razorpay Checkout Link)
+      "vps": {
+        inrPrice: "₹600",
+        razorpayUrl: "https://pages.razorpay.com/REPLACE_WITH_CLOUD_VPS_LINK"
+      }
+    };
+
+    // =========================================================================
+    // 2. PARTNER REFERRAL CODE ENGINE (Works Across ALL Unique Razorpay Links)
+    // =========================================================================
+    function getPartnerRefCode() {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get("partner_referral_code") || params.get("ref");
+      if (fromUrl && fromUrl.trim()) {
+        const clean = fromUrl.trim().toUpperCase();
+        try { sessionStorage.setItem("propx_partner_ref", clean); } catch (e) {}
+        return clean;
+      }
+      try {
+        return sessionStorage.getItem("propx_partner_ref") || "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    const ACTIVE_REF_CODE = getPartnerRefCode();
+
+    function buildPartnerRazorpayUrl(baseUrl) {
+      if (!baseUrl) return "";
+      if (!ACTIVE_REF_CODE) return baseUrl;
+      try {
+        const url = new URL(baseUrl);
+        url.searchParams.set("partner_referral_code", ACTIVE_REF_CODE);
+        return url.toString();
+      } catch (e) {
+        const sep = baseUrl.includes("?") ? "&" : "?";
+        return baseUrl + sep + "partner_referral_code=" + encodeURIComponent(ACTIVE_REF_CODE);
+      }
+    }
+
+    // Show top referral banner & wire VPS Razorpay button with partner code
+    (function initReferralUI() {
+      if (ACTIVE_REF_CODE) {
+        const banner = document.getElementById("refBanner");
+        if (banner) {
+          banner.textContent = "✓ Partner Code (" + ACTIVE_REF_CODE + ") Active — Applied Automatically to Every EA & VPS Checkout";
+          banner.style.display = "block";
+        }
+        const vpsPill = document.getElementById("vpsRefPill");
+        if (vpsPill) {
+          vpsPill.textContent = "✓ Partner Code (" + ACTIVE_REF_CODE + ") applied";
+          vpsPill.style.display = "block";
+        }
+      }
+      const vpsBtn = document.getElementById("vpsCheckoutBtn");
+      if (vpsBtn && EA_CHECKOUT_CONFIG.vps) {
+        vpsBtn.href = buildPartnerRazorpayUrl(EA_CHECKOUT_CONFIG.vps.razorpayUrl);
+        if (EA_CHECKOUT_CONFIG.vps.inrPrice) {
+          vpsBtn.textContent = "Add 24/7 Cloud VPS — " + EA_CHECKOUT_CONFIG.vps.inrPrice;
+        }
+      }
+    })();
+
+    // =========================================================================
+    // 3. ENRICHED MQL5 METADATA + INSTANT FALLBACK CATALOG
+    // =========================================================================
     const FALLBACK_MQL5_PRODUCTS = [
       {
         id: "217083",
         title: "PropX Gold Swing Trend",
         url: "https://www.mql5.com/en/market/product/217083",
+        image: "",
         price: "300 USD",
-        category: "MT5 Expert Advisor",
+        category: "MT5 Experts",
         version: "v1.0",
         activations: "5 Activations",
-        published: "15 Dec 2026",
-        badge: "FLAGSHIP SWING EA",
-        description: "Rule-based MetaTrader 5 Expert Advisor tuned around Gold (XAUUSD) market behavior to capture swing and intraday moves held 1 hour to 2 days. Enforces single-position discipline, dynamic SL/TP normalization, and progressive M5 trailing adjustments.",
+        description: "Rule-based MetaTrader 5 Expert Advisor tailored around Gold (XAUUSD) market behavior to capture swing and intraday moves held 1 hour to 2 days. Enforces single-position discipline, dynamic SL/TP normalization, and progressive M5 trailing adjustments.",
         metrics: [
           { label: "Hold Window", value: "1h – 2 Days" },
           { label: "Default SL / TP", value: "1.0% / 2.9%" },
-          { label: "Position Sizing", value: "Balance-Based / Fixed" },
+          { label: "Position Sizing", value: "Balance / Fixed" },
           { label: "Drawdown Guard", value: "0.25x Auto-Scale" }
         ],
         highlights: [
@@ -582,12 +797,11 @@
         id: "218841",
         title: "PropX Gold Swing Master EA",
         url: "https://www.mql5.com/en/market/product/218841",
+        image: "",
         price: "49 USD",
-        category: "MT5 Expert Advisor",
+        category: "MT5 Experts",
         version: "v2.0",
         activations: "5 Activations",
-        published: "18 Dec 2026",
-        badge: "EARLY-BIRD RELEASE",
         description: "PropXgoldy102v2 — Gold (XAUUSD) M5 automated trading system combining higher-timeframe bias & regime filtering with precision M5 entries and locked percentage risk controls (SL 1.2% / TP 0.9%). Supports Standard, Raw/ECN, and Cent accounts.",
         metrics: [
           { label: "2026 M5 Backtest Net", value: "+$27,702.90" },
@@ -617,26 +831,73 @@
       grid.innerHTML = "";
 
       products.forEach((p) => {
+        const cfg = EA_CHECKOUT_CONFIG[String(p.id)] || {};
         const card = el("article", "ea-card");
-
-        // Top tags
         const topWrap = el("div");
-        const metaRow = el("div", "ea-meta-row");
-        metaRow.appendChild(el("span", "ea-tag", p.category || "MT5 Expert Advisor"));
-        if (p.badge) metaRow.appendChild(el("span", "ea-tag gold", p.badge));
-        if (p.version) metaRow.appendChild(el("span", "ea-tag green", p.version + (p.activations ? " • " + p.activations : "")));
-        topWrap.appendChild(metaRow);
 
-        // Title + Price
-        const head = el("div", "ea-head");
-        head.appendChild(el("h3", "ea-title", p.title));
-        head.appendChild(el("div", "ea-price", p.price || "View Price"));
-        topWrap.appendChild(head);
+        // Top row: EA Cover Image (auto-fetched from MQL5 or customImage, fallback to PropX logo) + Title & Tags
+        const topRow = el("div", "ea-top-row");
+        const thumbWrap = el("div", "ea-thumb-wrap");
+        const imgSrc = cfg.customImage || p.image || "";
+        const img = document.createElement("img");
+        img.alt = p.title + " MT5 EA";
+        img.loading = "lazy";
+        img.referrerPolicy = "no-referrer";
+
+        if (imgSrc) {
+          img.src = imgSrc;
+          img.onerror = function () {
+            this.onerror = null;
+            this.src = PROPX_LOGO_FALLBACK;
+            thumbWrap.classList.add("fallback-logo");
+          };
+        } else {
+          img.src = PROPX_LOGO_FALLBACK;
+          thumbWrap.classList.add("fallback-logo");
+        }
+        thumbWrap.appendChild(img);
+        topRow.appendChild(thumbWrap);
+
+        const titleBlock = el("div", "ea-title-block");
+        const metaRow = el("div", "ea-meta-row");
+        metaRow.appendChild(el("span", "ea-tag", p.category || "MT5 Experts"));
+        const badgeText = cfg.badge || p.badge;
+        if (badgeText) metaRow.appendChild(el("span", "ea-tag gold", badgeText));
+        if (p.version) {
+          metaRow.appendChild(el("span", "ea-tag green", p.version + (p.activations ? " • " + p.activations : "")));
+        }
+        titleBlock.appendChild(metaRow);
+        titleBlock.appendChild(el("h3", "ea-title", p.title));
+        topRow.appendChild(titleBlock);
+        topWrap.appendChild(topRow);
+
+        // Dual Pricing Strip: Direct INR Price (unique per EA) + Official MQL5 USD Price
+        const pricingStrip = el("div", "ea-pricing-strip");
+        const mqlPriceCol = el("div", "ea-price-col");
+        mqlPriceCol.appendChild(el("small", "", "MQL5 Market Price"));
+        mqlPriceCol.appendChild(el("div", "val-usd", p.price || "View on MQL5"));
+        pricingStrip.appendChild(mqlPriceCol);
+
+        if (cfg.razorpayUrl) {
+          const inrCol = el("div", "ea-price-col");
+          inrCol.style.textAlign = "right";
+          inrCol.appendChild(el("small", "", "Direct India License (INR)"));
+          const valGold = el("div", "val-gold");
+          if (cfg.inrMrp) {
+            const strike = document.createElement("s");
+            strike.textContent = cfg.inrMrp;
+            valGold.appendChild(strike);
+          }
+          valGold.appendChild(document.createTextNode(cfg.inrPrice || "Direct Checkout"));
+          inrCol.appendChild(valGold);
+          pricingStrip.appendChild(inrCol);
+        }
+        topWrap.appendChild(pricingStrip);
 
         // Description
         topWrap.appendChild(el("p", "ea-desc", p.description));
 
-        // Metrics grid (when available)
+        // Metrics grid
         if (Array.isArray(p.metrics) && p.metrics.length > 0) {
           const mGrid = el("div", "ea-metrics");
           p.metrics.forEach((m) => {
@@ -667,25 +928,39 @@
 
         card.appendChild(topWrap);
 
-        // Action buttons
+        // Per-EA Checkout Actions (with automatic partner referral code forwarding!)
         const actions = el("div", "ea-actions");
-        const mqlBtn = el("a", "btn-primary", "View on MQL5 Market");
+
+        if (cfg.razorpayUrl) {
+          if (ACTIVE_REF_CODE) {
+            actions.appendChild(el("div", "ea-ref-pill", "✓ Partner Code (" + ACTIVE_REF_CODE + ") applied to this checkout"));
+          }
+          const rzpBtn = el(
+            "a",
+            "btn-primary rzp-link",
+            cfg.inrPrice ? "Buy Direct (Razorpay) — " + cfg.inrPrice : "Buy Direct in INR (Razorpay)"
+          );
+          rzpBtn.href = buildPartnerRazorpayUrl(cfg.razorpayUrl);
+          rzpBtn.target = "_blank";
+          rzpBtn.rel = "noopener";
+          actions.appendChild(rzpBtn);
+        }
+
+        const mqlBtn = el(
+          "a",
+          cfg.razorpayUrl ? "btn-secondary" : "btn-primary",
+          "Buy / Free Demo on MQL5 Market" + (p.price && /USD|Free/i.test(p.price) ? " (" + p.price + ")" : "")
+        );
         mqlBtn.href = p.url;
         mqlBtn.target = "_blank";
         mqlBtn.rel = "noopener";
         actions.appendChild(mqlBtn);
-
-        const directBtn = el("a", "btn-secondary", "Direct INR Offer");
-        directBtn.href = "#pricing";
-        actions.appendChild(directBtn);
 
         card.appendChild(actions);
         grid.appendChild(card);
       });
     }
 
-    // Merge live MQL5 feed with enriched local metadata so known EAs keep backtest tables
-    // AND any brand-new EA uploaded to MQL5 automatically appears as a new card!
     async function syncMql5Catalog() {
       renderMql5Products(FALLBACK_MQL5_PRODUCTS);
       const syncDot = document.getElementById("syncDot");
@@ -702,26 +977,30 @@
         const localById = new Map(FALLBACK_MQL5_PRODUCTS.map((p) => [String(p.id), p]));
         const merged = data.products.map((liveItem) => {
           const enriched = localById.get(String(liveItem.id));
+          const validLivePrice = liveItem.price && /(\d+\s*USD|Free)/i.test(liveItem.price) ? liveItem.price : "";
           if (enriched) {
             return {
               ...enriched,
               title: liveItem.title || enriched.title,
-              price: liveItem.price || enriched.price,
-              url: liveItem.url || enriched.url
+              price: validLivePrice || enriched.price,
+              url: liveItem.url || enriched.url,
+              image: liveItem.image || enriched.image
             };
           }
+          // Brand-new EA published on MQL5 automatically renders with its live title, image, price & description!
           return {
             id: liveItem.id,
             title: liveItem.title,
             url: liveItem.url,
-            price: liveItem.price || "MQL5 Market",
-            category: liveItem.category || "MT5 Expert Advisor",
+            image: liveItem.image || "",
+            price: validLivePrice || "MQL5 Market",
+            category: liveItem.category || "MT5 Experts",
             badge: "NEW ON MQL5",
             description: liveItem.description || "Newly published MetaTrader 5 Expert Advisor by PropX Research (@rampalgds). Click below to view full specifications, screenshots, and live demo download on MQL5 Market.",
             metrics: [],
             highlights: [
-              "Auto-synced directly from MQL5 Seller Profile (@rampalgds)",
-              "Official MetaQuotes MQL5 Market listing with demo download"
+              "Auto-synced live from MQL5 Seller Profile (@rampalgds)",
+              "Official MetaQuotes MQL5 Market listing with Strategy Tester demo"
             ]
           };
         });
@@ -731,29 +1010,9 @@
         const count = merged.length;
         syncText.textContent = "Live Auto-Sync Active • " + count + " Published EA" + (count === 1 ? "" : "s") + " from MQL5 Market";
       } catch (err) {
-        // Static mode fallback (e.g., Netlify Drop without Functions or local file preview)
-        syncText.textContent = "MQL5 Catalog Loaded (" + FALLBACK_MQL5_PRODUCTS.length + " Published EAs • Deploy via Git + Netlify Functions for Live Auto-Sync)";
+        syncText.textContent = "MQL5 Catalog Loaded (" + FALLBACK_MQL5_PRODUCTS.length + " Published EAs)";
       }
     }
-
-    // 2. Partner Referral Code Forwarding
-    (function () {
-      const params = new URLSearchParams(window.location.search);
-      const refCode = params.get("partner_referral_code") || params.get("ref");
-      if (refCode) {
-        const cleanCode = refCode.trim().toUpperCase();
-        document.querySelectorAll(".rzp-link").forEach((btn) => {
-          const url = new URL(btn.href);
-          url.searchParams.set("partner_referral_code", cleanCode);
-          btn.href = url.toString();
-        });
-        const banner = document.getElementById("refBanner");
-        if (banner) {
-          banner.textContent = "✓ Partner Code (" + cleanCode + ") Applied Automatically at Checkout";
-          banner.style.display = "block";
-        }
-      }
-    })();
 
     syncMql5Catalog();
   </script>
