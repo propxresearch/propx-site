@@ -506,7 +506,151 @@
     .socials { display: flex; gap: 18px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
     .socials a { color: var(--gold); font-weight: 600; }
 
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .contact-info-card,
+    .contact-form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+    .contact-info-card h3,
+    .contact-form-card h3 {
+      color: var(--text);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .contact-info-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 18px;
+    }
+    .contact-channels {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .contact-channels li {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+    .contact-channels small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+    .contact-channels a,
+    .contact-channels strong {
+      color: var(--gold);
+      font-weight: 700;
+      word-break: break-word;
+    }
+    .contact-channels a:hover { text-decoration: underline; }
+    .contact-response-note {
+      font-size: 0.82rem;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 10px;
+      padding: 10px 13px;
+    }
+    .contact-form {
+      display: grid;
+      gap: 14px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .form-field {
+      display: grid;
+      gap: 6px;
+    }
+    .form-field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-field textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+    .form-status {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      line-height: 1.45;
+    }
+    .form-status.show { display: block; }
+    .form-status.success {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+    .form-status.error {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fecdd3;
+    }
+    .form-status a {
+      color: var(--gold);
+      text-decoration: underline;
+      font-weight: 700;
+    }
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .contact-actions button {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .contact-actions button:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+
     @media (max-width: 720px) {
+      .contact-grid, .form-row { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .hero { padding: 18px 0 40px; }
       .hero-banner-wrap { border-radius: 12px; margin-bottom: 22px; }
@@ -529,6 +673,7 @@
       <nav class="nav-links">
         <a href="#mql5-products">Expert Advisors</a>
         <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
         <a href="#terms">Terms</a>
       </nav>
       <a href="#mql5-products" class="nav-cta">View EAs &amp; Pricing</a>
@@ -605,6 +750,81 @@
         <div class="feature-card">
           <h3>1-on-1 Setup &amp; Optional 24/7 VPS</h3>
           <p>Personal onboarding via WhatsApp &amp; Email within 2–12 hours. No PC? Select the optional <strong>24/7 Managed Cloud VPS (+₹600/30 days)</strong> right inside Razorpay checkout for full mobile-app monitoring.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Support -->
+    <section id="contact">
+      <h2>Contact &amp; Support</h2>
+      <p class="section-sub">Questions about MT5 license delivery, prop-firm presets, 24/7 Cloud VPS setup, or partner referrals? Send a message directly to our inbox.</p>
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <h3>Direct Channels</h3>
+          <p>Reach PropX Research directly for pre-sale questions, custom .ex5 onboarding, or affiliate partnership codes.</p>
+          <ul class="contact-channels">
+            <li>
+              <small>Business Email</small>
+              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rampal@propxresearch.cloud" target="_blank" rel="noopener">rampal@propxresearch.cloud</a>
+            </li>
+            <li>
+              <small>Telegram Support</small>
+              <a href="https://t.me/propxresearch" target="_blank" rel="noopener">@propxresearch</a>
+            </li>
+            <li>
+              <small>Official MQL5 Seller</small>
+              <a href="https://www.mql5.com/en/users/rampalgds/seller" target="_blank" rel="noopener">mql5.com/en/users/rampalgds/seller</a>
+            </li>
+            <li>
+              <small>Instagram</small>
+              <a href="https://instagram.com/propxresearch" target="_blank" rel="noopener">@propxresearch</a>
+            </li>
+          </ul>
+          <div class="contact-response-note">
+            ✓ Typical support &amp; license onboarding response time: <strong>2–12 hours</strong>.
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <h3>Send a Direct Message</h3>
+          <form id="contactForm" class="contact-form">
+            <input type="text" id="cfHoney" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+            <div class="form-row">
+              <div class="form-field">
+                <label for="cfName">Your Name *</label>
+                <input id="cfName" name="name" type="text" required placeholder="e.g. Aarav Sharma" />
+              </div>
+              <div class="form-field">
+                <label for="cfEmail">Your Email *</label>
+                <input id="cfEmail" name="email" type="email" required placeholder="you@domain.com" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="cfTopic">Topic</label>
+                <select id="cfTopic" name="topic">
+                  <option value="Pre-Sale / EA Inquiry">Pre-Sale / EA Inquiry</option>
+                  <option value="Direct License Delivery &amp; MT5 Setup">Direct License Delivery &amp; MT5 Setup</option>
+                  <option value="24/7 Cloud VPS Onboarding">24/7 Cloud VPS Onboarding</option>
+                  <option value="Creator / Affiliate Partnership">Creator / Affiliate Partnership</option>
+                  <option value="General Support">General Support</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="cfRef">Order / MT5 Login ID (Optional)</label>
+                <input id="cfRef" name="reference" type="text" placeholder="e.g. Razorpay ID or MT5 ID" />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="cfMsg">Message *</label>
+              <textarea id="cfMsg" name="message" required placeholder="Tell us which EA you are using or interested in, your broker/prop-firm setup, or how we can help..."></textarea>
+            </div>
+            <div id="contactStatus" class="form-status" role="status" aria-live="polite"></div>
+            <div class="contact-actions">
+              <button type="submit" id="cfSubmitBtn" class="btn-primary">Send Message</button>
+              <a href="https://t.me/propxresearch" target="_blank" rel="noopener" class="btn-secondary">Message on Telegram</a>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -973,6 +1193,90 @@
     }
 
     syncMql5Catalog();
+
+    // =========================================================================
+    // 4. DIRECT CONTACT FORM HANDLER (FormSubmit AJAX -> rampal@propxresearch.cloud)
+    // =========================================================================
+    (function setupContactForm() {
+      const form = document.getElementById("contactForm");
+      if (!form) return;
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const honey = (document.getElementById("cfHoney").value || "").trim();
+        if (honey) return;
+
+        const btn = document.getElementById("cfSubmitBtn");
+        const statusEl = document.getElementById("contactStatus");
+        const name = (document.getElementById("cfName").value || "").trim();
+        const email = (document.getElementById("cfEmail").value || "").trim();
+        const topic = document.getElementById("cfTopic").value;
+        const ref = (document.getElementById("cfRef").value || "").trim() || "Not provided";
+        const message = (document.getElementById("cfMsg").value || "").trim();
+        const subjectText = "[PropX Contact] " + topic + " — " + name;
+
+        btn.disabled = true;
+        btn.textContent = "Sending...";
+        statusEl.className = "form-status";
+        statusEl.textContent = "";
+
+        try {
+          const res = await fetch("https://formsubmit.co/ajax/rampal@propxresearch.cloud", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              name,
+              email,
+              _replyto: email,
+              topic,
+              order_or_mt5_id: ref,
+              partner_code: ACTIVE_REF_CODE || "None",
+              message,
+              source_page: window.location.href,
+              _subject: subjectText,
+              _template: "table",
+              _captcha: "false"
+            })
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && (data.success === "true" || data.success === true)) {
+            const safeName = name.replace(/[<>&"]/g, "");
+            statusEl.className = "form-status show success";
+            statusEl.innerHTML =
+              "<strong>✓ Message sent to rampal@propxresearch.cloud.</strong> Thank you, " +
+              safeName + " — we will get back to you shortly.";
+            form.reset();
+          } else {
+            throw new Error(data.message || "Email relay unavailable");
+          }
+        } catch (err) {
+          const bodyText = [
+            "PropX Research Contact Inquiry (propxresearch.cloud)",
+            "Name: " + name,
+            "Email: " + email,
+            "Topic: " + topic,
+            "Order / MT5 ID: " + ref,
+            "Message: " + message
+          ].join("\n");
+          const gmailUrl =
+            "https://mail.google.com/mail/?view=cm&fs=1&to=rampal@propxresearch.cloud" +
+            "&su=" + encodeURIComponent(subjectText) +
+            "&body=" + encodeURIComponent(bodyText);
+          statusEl.className = "form-status show error";
+          statusEl.innerHTML =
+            'Direct send could not complete right now. ' +
+            '<a href="' + gmailUrl + '" target="_blank" rel="noopener">Click here to send via Gmail Web</a> ' +
+            'or reach us on <a href="https://t.me/propxresearch" target="_blank" rel="noopener">Telegram (@propxresearch)</a>.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Send Message";
+        }
+      });
+    })();
   </script>
 </body>
 </html>
