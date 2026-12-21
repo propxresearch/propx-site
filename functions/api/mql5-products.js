@@ -3,6 +3,7 @@
 // Automatically mapped to: /api/mql5-products on Cloudflare Pages
 
 const SELLER_URL = "https://www.mql5.com/en/users/rampalgds/seller";
+const NETLIFY_RELAY_URL = "https://propx-site.netlify.app/api/mql5-products";
 
 function decodeEntities(str) {
   return str
@@ -166,44 +167,109 @@ function parseMql5SellerHtml(html) {
 }
 
 export async function onRequestGet() {
+  let directStatus = null;
+  let directError = null;
+
+  // 1. Try direct fetch from MQL5 with full browser headers
   try {
     const resp = await fetch(SELLER_URL, {
       headers: {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml",
-        "Accept-Language": "en-US,en;q=0.9"
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://www.mql5.com/en/market",
+        "Upgrade-Insecure-Requests": "1",
+        "Sec-Fetch-Dest": "document",
+        "Sec-Fetch-Mode": "navigate",
+        "Sec-Fetch-Site": "same-origin",
+        "Sec-Fetch-User": "?1"
       }
     });
 
-    if (!resp.ok) {
-      return new Response(
-        JSON.stringify({ error: "MQL5 returned status " + resp.status, products: [] }),
-        { status: 502, headers: { "Content-Type": "application/json" } }
-      );
-    }
+    directStatus = resp.status;
 
-    const html = await resp.text();
-    const products = parseMql5SellerHtml(html);
+    if (resp.ok) {
+      const html = await resp.text();
+      const products = parseMql5SellerHtml(html);
 
-    return new Response(
-      JSON.stringify({
-        seller: "rampalgds",
-        fetchedAt: new Date().toISOString(),
-        count: products.length,
-        products
-      }),
-      {
-        status: 200,
-        headers: {
-          "Content-Type": "application/json",
-          "Cache-Control": "public, max-age=300, s-maxage=1800"
-        }
+      if (products.length > 0) {
+        return new Response(
+          JSON.stringify({
+            seller: "rampalgds",
+            source: "mql5-direct",
+            fetchedAt: new Date().toISOString(),
+            count: products.length,
+            products
+          }),
+          {
+            status: 200,
+            headers: {
+              "Content-Type": "application/json",
+              "Cache-Control": "public, max-age=300, s-maxage=1800",
+              "Access-Control-Allow-Origin": "*"
+            }
+          }
+        );
       }
-    );
+    }
   } catch (err) {
-    return new Response(
-      JSON.stringify({ error: err.message || "Fetch failed", products: [] }),
-      { status: 500, headers: { "Content-Type": "application/json" } }
-    );
+    directError = err.message || "Direct fetch failed";
   }
+
+  // 2. Fallback: Relay live MQL5 JSON via your Netlify backup function (bypasses Cloudflare IP 403 block)
+  let relayStatus = null;
+  let relayError = null;
+
+  try {
+    const relayResp = await fetch(NETLIFY_RELAY_URL, {
+      headers: {
+        "Accept": "application/json",
+        "User-Agent": "Mozilla/5.0 (compatible; PropXResearchSync/1.0)"
+      }
+    });
+
+    relayStatus = relayResp.status;
+
+    if (relayResp.ok) {
+      const relayData = await relayResp.json();
+      if (relayData && Array.isArray(relayData.products) && relayData.products.length > 0) {
+        return new Response(
+          JSON.stringify({
+            seller: relayData.seller || "rampalgds",
+            source: "netlify-relay",
+            fetchedAt: relayData.fetchedAt || new Date().toISOString(),
+            count: relayData.products.length,
+            products: relayData.products
+          }),
+          {
+            status: 200,
+            headers: {
+              "Content-Type": "application/json",
+              "Cache-Control": "public, max-age=300, s-maxage=1800",
+              "Access-Control-Allow-Origin": "*"
+            }
+          }
+        );
+      }
+    }
+  } catch (err) {
+    relayError = err.message || "Relay fetch failed";
+  }
+
+  return new Response(
+    JSON.stringify({
+      error: "MQL5 returned status " + (directStatus || directError || "unknown") +
+             " (Netlify relay: " + (relayStatus || relayError || "empty") + ")",
+      directStatus,
+      relayStatus,
+      products: []
+    }),
+    {
+      status: 502,
+      headers: {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Origin": "*"
+      }
+    }
+  );
 }
