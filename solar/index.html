@@ -529,6 +529,20 @@
     .inv-form-row { grid-template-columns: 1fr; }
   }
 
+
+  .inv-status {
+    display: none; padding: 12px 14px; border-radius: 10px; font-size: 0.85rem; line-height: 1.45;
+  }
+  .inv-status.show { display: block; }
+  .inv-status.success {
+    background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.45); color: #d1fae5;
+  }
+  .inv-status.error {
+    background: rgba(251, 113, 133, 0.14); border: 1px solid rgba(251, 113, 133, 0.45); color: #ffe4e6;
+  }
+  .inv-status a { color: #fde68a; text-decoration: underline; font-weight: 700; }
+  .btn-primary:disabled { opacity: 0.65; cursor: wait; transform: none; }
+
 </style>
 </head>
 <body>
@@ -1309,26 +1323,27 @@ float Compute_Target_Iq_Amps(float z_mm, float vz_mms, float dt_s) {
         <form class="inv-form" id="investorForm" onsubmit="submitInvestorEmail(event)">
           <div>
             <h3>Investor &amp; Partner Inquiry</h3>
-            <p class="inv-note">Fill in your details to send a pre-formatted pitch deck or call request directly to the founder.</p>
+            <p class="inv-note">Submit your details below &mdash; delivered directly to the founder&rsquo;s inbox with no email app required.</p>
           </div>
+          <input type="text" id="invHoney" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
           <div class="inv-form-row">
             <div class="inv-field">
               <label for="invName">Your Name *</label>
-              <input id="invName" type="text" required placeholder="e.g. Rohan Mehta">
+              <input id="invName" name="name" type="text" required placeholder="e.g. Rohan Mehta">
             </div>
             <div class="inv-field">
               <label for="invOrg">Fund / Organization</label>
-              <input id="invOrg" type="text" placeholder="e.g. DeepTech Ventures / Angel">
+              <input id="invOrg" name="organization" type="text" placeholder="e.g. DeepTech Ventures / Angel">
             </div>
           </div>
           <div class="inv-form-row">
             <div class="inv-field">
               <label for="invEmail">Work Email *</label>
-              <input id="invEmail" type="email" required placeholder="name@fund.com">
+              <input id="invEmail" name="email" type="email" required placeholder="name@fund.com">
             </div>
             <div class="inv-field">
               <label for="invType">Interest Area</label>
-              <select id="invType">
+              <select id="invType" name="interest">
                 <option value="Pre-Seed / Angel Investment">Pre-Seed / Angel Investment</option>
                 <option value="Request Pitch Deck &amp; Data Room">Request Pitch Deck &amp; Data Room</option>
                 <option value="Deep-Tech Grant / Incubator">Deep-Tech Grant / Incubator</option>
@@ -1339,13 +1354,14 @@ float Compute_Target_Iq_Amps(float z_mm, float vz_mms, float dt_s) {
           </div>
           <div class="inv-field">
             <label for="invMsg">Message / Questions</label>
-            <textarea id="invMsg" placeholder="Share preferred time for a call, ticket size / grant program, or technical documents requested..."></textarea>
+            <textarea id="invMsg" name="message" placeholder="Share preferred time for a call, ticket size / grant program, or technical documents requested..."></textarea>
           </div>
+          <div id="invStatus" class="inv-status" role="status" aria-live="polite"></div>
           <div class="inv-form-actions">
-            <button type="submit" class="btn-primary">Send via Email</button>
+            <button type="submit" id="invSubmitBtn" class="btn-primary">Send via Email</button>
             <button type="button" class="btn-secondary" onclick="submitInvestorWhatsApp()">Send via WhatsApp</button>
           </div>
-          <p class="inv-note">Direct contact: +91-8287438988 &bull; rampal@propxresearch.cloud &bull; propxresearch.cloud</p>
+          <p class="inv-note">Direct contact: +91-8287438988 &bull; <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rampal@propxresearch.cloud" target="_blank" rel="noopener" style="color:#7dd3fc;">rampal@propxresearch.cloud</a> &bull; propxresearch.cloud</p>
         </form>
       </div>
     </div>
@@ -1852,14 +1868,69 @@ function buildInvestorInquiryText() {
     'Message: ' + (msg || 'Interested in reviewing the pitch deck and discussing next milestones.')
   ].join('\n');
 }
-function submitInvestorEmail(e) {
+async function submitInvestorEmail(e) {
   e.preventDefault();
-  const type = document.getElementById('invType').value;
+  const honey = (document.getElementById('invHoney').value || '').trim();
+  if (honey) return;
+
+  const btn = document.getElementById('invSubmitBtn');
+  const statusEl = document.getElementById('invStatus');
   const name = (document.getElementById('invName').value || 'Investor').trim();
-  const subject = encodeURIComponent('[Investor Connect] ' + type + ' — ' + name);
-  const body = encodeURIComponent(buildInvestorInquiryText());
-  window.location.href = 'mailto:rampal@propxresearch.cloud?subject=' + subject + '&body=' + body;
-  showToast('Opening your email client with inquiry details...');
+  const org = (document.getElementById('invOrg').value || 'Not provided').trim();
+  const email = (document.getElementById('invEmail').value || '').trim();
+  const type = document.getElementById('invType').value;
+  const msg = (document.getElementById('invMsg').value || '').trim() || 'Interested in reviewing the pitch deck and discussing next milestones.';
+  const subjectText = '[Investor Connect] ' + type + ' — ' + name;
+
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  statusEl.className = 'inv-status';
+  statusEl.textContent = '';
+
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/rampal@propxresearch.cloud', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        name: name,
+        organization: org,
+        email: email,
+        _replyto: email,
+        interest: type,
+        message: msg,
+        source_page: window.location.href,
+        _subject: subjectText,
+        _template: 'table',
+        _captcha: 'false'
+      })
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && (data.success === 'true' || data.success === true)) {
+      statusEl.className = 'inv-status show success';
+      statusEl.innerHTML = '<strong>&#10003; Inquiry sent directly to rampal@propxresearch.cloud.</strong> Thank you, ' +
+        name.replace(/[<>&"]/g, '') + ' &mdash; Rampal will respond shortly.';
+      showToast('Investor inquiry sent successfully!');
+      document.getElementById('investorForm').reset();
+    } else {
+      throw new Error(data.message || 'Direct email service unavailable');
+    }
+  } catch (err) {
+    const gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=rampal@propxresearch.cloud' +
+      '&su=' + encodeURIComponent(subjectText) +
+      '&body=' + encodeURIComponent(buildInvestorInquiryText());
+    statusEl.className = 'inv-status show error';
+    statusEl.innerHTML = 'Direct send could not complete right now. ' +
+      '<a href="' + gmailUrl + '" target="_blank" rel="noopener">Click here to send via Gmail Web</a> ' +
+      'or use the <strong>Send via WhatsApp</strong> button below.';
+    showToast('Use the Gmail Web or WhatsApp option below.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Send via Email';
+  }
 }
 function submitInvestorWhatsApp() {
   const text = encodeURIComponent(buildInvestorInquiryText());
