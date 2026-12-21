@@ -1345,7 +1345,7 @@ float Compute_Target_Iq_Amps(float z_mm, float vz_mms, float dt_s) {
             <button type="submit" class="btn-primary">Send via Email</button>
             <button type="button" class="btn-secondary" onclick="submitInvestorWhatsApp()">Send via WhatsApp</button>
           </div>
-          <p class="inv-note">Direct contact: +91-8287438988 &bull; propxresearch@gmail.com &bull; propxresearch.cloud</p>
+          <p class="inv-note">Direct contact: +91-8287438988 &bull; rampal@propxresearch.cloud &bull; propxresearch.cloud</p>
         </form>
       </div>
     </div>
@@ -1397,6 +1397,7 @@ float Compute_Target_Iq_Amps(float z_mm, float vz_mms, float dt_s) {
           <div class="contact-meta">
             <div>&#128222; &nbsp;<a href="tel:+918287438988" style="color:#fde68a; font-weight:600;">+91-8287438988</a></div>
             <div>&#127760; &nbsp;<a href="https://propxresearch.cloud" target="_blank" rel="noopener" style="color:#7dd3fc; font-weight:600;">propxresearch.cloud</a></div>
+            <div>&#9993;&#65039; &nbsp;<a href="mailto:rampal@propxresearch.cloud" style="color:#a7f3d0; font-weight:600;">rampal@propxresearch.cloud</a></div>
             <div>&#128205; &nbsp;Lakshmi Vihar, Uttam Nagar, New Delhi &ndash; 110059</div>
           </div>
         </div>
@@ -1832,7 +1833,7 @@ function copyCode(id) {
   copyText(document.getElementById(id).textContent, 'STM32G474 C code copied!');
 }
 function copyContact() {
-  copyText('Propx Research & Innovation Pvt. Ltd.\nFounder: Rampal Grih Dhwaj Singh\nPhone: +91-8287438988\nWeb: propxresearch.cloud\nAddress: Lakshmi Vihar, Uttam Nagar, New Delhi - 110059', 'Propx contact details copied!');
+  copyText('Propx Research & Innovation Pvt. Ltd.\nFounder: Rampal Grih Dhwaj Singh\nPhone: +91-8287438988\nEmail: rampal@propxresearch.cloud\nWeb: propxresearch.cloud\nAddress: Lakshmi Vihar, Uttam Nagar, New Delhi - 110059', 'Propx contact details copied!');
 }
 
 
@@ -1857,7 +1858,7 @@ function submitInvestorEmail(e) {
   const name = (document.getElementById('invName').value || 'Investor').trim();
   const subject = encodeURIComponent('[Investor Connect] ' + type + ' — ' + name);
   const body = encodeURIComponent(buildInvestorInquiryText());
-  window.location.href = 'mailto:propxresearch@gmail.com?subject=' + subject + '&body=' + body;
+  window.location.href = 'mailto:rampal@propxresearch.cloud?subject=' + subject + '&body=' + body;
   showToast('Opening your email client with inquiry details...');
 }
 function submitInvestorWhatsApp() {
@@ -1871,7 +1872,7 @@ function copyInvestorBrief() {
     'Project: 250 kg Ultra-Lightweight Solar EV, 24-MOSFET Variable-Pole Hub Motor & Zero-Oil 1:1 Active EM Suspension\n' +
     'Stage: TRL 3 Proof-of-Concept -> Target TRL 4-5 Validation Sprint\n' +
     'Founder: Rampal Grih Dhwaj Singh | Phone: +91-8287438988\n' +
-    'Email: propxresearch@gmail.com | Web: https://propxresearch.cloud/solar',
+    'Email: rampal@propxresearch.cloud | Web: https://propxresearch.cloud/solar',
     'Investor summary copied!'
   );
 }
